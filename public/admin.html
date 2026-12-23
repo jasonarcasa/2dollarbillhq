@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Organizer · Gift Draw</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <h1>Organizer <span id="adminTitle" class="muted-light"></span></h1>
+      <div class="topbar-right">
+        <span id="statusPill" class="pill">Signed out</span>
+        <span id="conn" class="conn"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Login -->
+    <section id="login" class="card narrow">
+      <h2>Organizer sign-in</h2>
+      <form id="loginForm" class="stack">
+        <label>Passcode <input id="passcode" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <div id="app" class="hidden">
+      <nav class="tabs" id="tabs">
+        <button data-tab="live" class="active">Live control</button>
+        <button data-tab="people">Participants</button>
+        <button data-tab="gifts">Gifts</button>
+        <button data-tab="settings">Settings &amp; backup</button>
+      </nav>
+
+      <!-- LIVE -->
+      <section data-panel="live" class="panel">
+        <div class="card">
+          <div class="live-head">
+            <div>
+              <p class="eyebrow" id="liveLabel">Status</p>
+              <div class="hero-name small-hero" id="liveName">Not started</div>
+              <div class="big-clock mid" id="liveClock">–</div>
+              <p class="muted" id="liveNext"></p>
+            </div>
+            <div class="share">
+              <p class="eyebrow">Event link</p>
+              <code id="publicUrl"></code>
+              <div class="row">
+                <button class="btn" id="copyLink" type="button">Copy link</button>
+                <a class="btn" id="openDisplay" target="_blank" rel="noopener">Big-screen view</a>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn btn-primary" data-act="start">Start draw</button>
+            <button class="btn" data-act="pause">Pause</button>
+            <button class="btn" data-act="resume">Resume</button>
+            <button class="btn" data-act="skip" data-confirm="Skip the person on the clock? They will be marked as skipped.">Skip turn</button>
+            <button class="btn" data-act="addTime" data-seconds="60">+1 min</button>
+            <button class="btn" data-act="restartTimer">Restart clock</button>
+            <button class="btn btn-danger" data-act="reset" data-confirm="Reset the draw? This clears every pick and skip. Participants and gifts stay.">Reset draw</button>
+          </div>
+          <div class="row wrap-row">
+            <label class="inline">Pick for the person on the clock:
+              <select id="pickForSelect"></select>
+            </label>
+            <button class="btn" id="pickForBtn" type="button">Claim for them</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Draw order</h2>
+          <p class="muted small">"Give turn back" lets a skipped person pick after the current turn ("Move to next" does the same for someone still waiting). "Start turn now" hands them the clock immediately; whoever was on the clock keeps their turn and goes next.</p>
+          <table class="table">
+            <thead><tr><th>#</th><th>Name</th><th>Serial</th><th>Status</th><th></th></tr></thead>
+            <tbody id="liveOrder"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Gifts</h2>
+          <table class="table">
+            <thead><tr><th>Gift</th><th>Claimed by</th><th></th></tr></thead>
+            <tbody id="liveGifts"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Activity</h2>
+          <ul id="liveLog" class="log"></ul>
+        </div>
+      </section>
+
+      <!-- PARTICIPANTS -->
+      <section data-panel="people" class="panel hidden">
+        <div class="card">
+          <h2>Import the draw order</h2>
+          <p class="muted small">One person per line, in draw order. Use <code>position, serial, name</code> or just <code>serial, name</code> (the line order becomes the draw position). Commas, tabs or semicolons all work, so you can paste straight from a spreadsheet.</p>
+          <textarea id="importText" rows="8" placeholder="1, F25296744A, Jordan Lee&#10;2, F25296702A, Priya Shah&#10;3, F25296788A, Sam Ortiz"></textarea>
+          <div class="row">
+            <button class="btn btn-primary" id="importReplace" type="button">Replace list</button>
+            <button class="btn" id="importAppend" type="button">Add to list</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Participants <span id="peopleCount" class="muted small"></span></h2>
+          <table class="table editable">
+            <thead><tr><th style="width:80px">Position</th><th>Serial</th><th>Name</th><th></th></tr></thead>
+            <tbody id="peopleRows"></tbody>
+            <tfoot>
+              <tr>
+                <td><input id="newPos" type="number" min="1"></td>
+                <td><input id="newSerial" placeholder="Serial"></td>
+                <td><input id="newName" placeholder="Name"></td>
+                <td><button class="btn btn-primary" id="addPerson" type="button">Add</button></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <!-- GIFTS -->
+      <section data-panel="gifts" class="panel hidden">
+        <div class="card">
+          <h2>Add a gift</h2>
+          <form id="giftForm" class="stack">
+            <label>Name <input id="giftName" required maxlength="100"></label>
+            <label>Description <textarea id="giftDesc" rows="2" maxlength="600"></textarea></label>
+            <label>Photo <input id="giftPhoto" type="file" accept="image/*"></label>
+            <button class="btn btn-primary" type="submit">Add gift</button>
+          </form>
+        </div>
+        <div id="giftEditors" class="gift-grid admin-gifts"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section data-panel="settings" class="panel hidden">
+        <div class="card">
+          <h2>Event settings</h2>
+          <form id="settingsForm" class="stack">
+            <label>Event title <input id="setTitle" maxlength="120"></label>
+            <label>Scheduled start (your local time) <input id="setStart" type="datetime-local"></label>
+            <label class="check"><input id="setAuto" type="checkbox"> Start the draw automatically at the scheduled time</label>
+            <label>Turn length (seconds) <input id="setTurn" type="number" min="10" max="3600"></label>
+            <label class="check"><input id="setRequire" type="checkbox"> Participants must enter their bill's serial number to pick (recommended)</label>
+            <label class="check"><input id="setShow" type="checkbox"> Show serial numbers on the public page</label>
+            <button class="btn btn-primary" type="submit">Save settings</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Backup and results</h2>
+          <p class="muted small">Download a backup before the event and again at the end. It includes the gift photos, so you can restore everything on a fresh server.</p>
+          <div class="row wrap-row">
+            <button class="btn" id="dlBackup" type="button">Download backup</button>
+            <button class="btn" id="dlResults" type="button">Download results (CSV)</button>
+            <label class="btn file-btn">Restore from backup<input id="restoreFile" type="file" accept="application/json,.json"></label>
+          </div>
+        </div>
+        <div class="card">
+          <button class="btn" id="signOut" type="button">Sign out</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/common.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

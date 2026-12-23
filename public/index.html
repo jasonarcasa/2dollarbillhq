@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gift Draw</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="public">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <h1 id="title">Gift Draw</h1>
+      <div class="topbar-right">
+        <span id="statusPill" class="pill">Connecting…</span>
+        <span id="conn" class="conn" title="Live connection"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Before the draw -->
+    <section id="prestart" class="hero hidden">
+      <p class="eyebrow">The draw starts in</p>
+      <div id="startCountdown" class="big-clock">--</div>
+      <p id="startAtText" class="muted"></p>
+    </section>
+
+    <!-- During the draw -->
+    <section id="onclock" class="hero hidden">
+      <p class="eyebrow" id="onclockLabel">On the clock</p>
+      <div id="onclockName" class="hero-name">—</div>
+      <div id="turnClock" class="big-clock">5:00</div>
+      <div class="bar"><div id="turnBar" class="bar-fill"></div></div>
+      <p id="upNext" class="muted"></p>
+    </section>
+
+    <section id="finished" class="hero hidden">
+      <p class="eyebrow">The draw is complete</p>
+      <div class="hero-name">Merry Christmas!</div>
+      <p class="muted">Every claimed gift is shown below with its new owner.</p>
+    </section>
+
+    <!-- Your-turn banner -->
+    <section id="yourTurn" class="your-turn hidden">
+      <strong>It's your turn!</strong> Tap a gift below to choose it.
+    </section>
+
+    <!-- Identify yourself -->
+    <section id="whoami" class="card whoami">
+      <form id="identifyForm" class="identify">
+        <label for="serialInput"><strong>Which bill is yours?</strong> Enter the serial number on your $2 bill so this page knows it's you.</label>
+        <div class="row">
+          <input id="serialInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. F25296744A" maxlength="20">
+          <button type="submit" class="btn btn-primary">That's me</button>
+        </div>
+      </form>
+      <div id="identified" class="identified hidden">
+        <span>You are <strong id="meName"></strong>, <span id="meStatus"></span></span>
+        <button id="forgetMe" class="btn btn-link" type="button">Not you?</button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="gifts-col">
+        <h2>Gifts <span id="giftCount" class="muted small"></span></h2>
+        <div id="gifts" class="gift-grid"></div>
+      </section>
+
+      <aside class="side-col">
+        <section class="card">
+          <h2>Draw order</h2>
+          <ol id="order" class="order"></ol>
+        </section>
+        <section class="card">
+          <h2>Activity</h2>
+          <ul id="log" class="log"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Confirm-pick dialog -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <img id="modalImg" alt="" class="modal-img">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc" class="muted"></p>
+      <div class="row end">
+        <button id="modalCancel" class="btn">Keep looking</button>
+        <button id="modalConfirm" class="btn btn-primary">Claim this gift</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/common.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

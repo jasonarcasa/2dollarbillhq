@@ -1,0 +1,17 @@
+{
+  "name": "gift-draw",
+  "version": "1.0.0",
+  "description": "Real-time, turn-based gift draw for a holiday party",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
