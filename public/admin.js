@@ -243,8 +243,8 @@ $('settingsForm').addEventListener('submit', async (e) => {
     startAt: start ? new Date(start).toISOString() : null,
     autoStart: $('setAuto').checked,
     turnSeconds: Number($('setTurn').value),
-    requireSerial: $('setRequire').checked,
-    showSerials: $('setShow').checked,
+    lateClaims: $('setLate').checked,
+    showNames: $('setShow').checked,
   });
   if (ok) { settingsDirty = false; toast('Settings saved.', 'ok'); render(); }
 });
@@ -388,8 +388,8 @@ function render() {
     $('setStart').value = toLocalInput(s.settings.startAt);
     $('setAuto').checked = s.settings.autoStart;
     $('setTurn').value = s.settings.turnSeconds;
-    $('setRequire').checked = s.settings.requireSerial;
-    $('setShow').checked = s.settings.showSerials;
+    $('setLate').checked = s.settings.lateClaims;
+    $('setShow').checked = s.settings.showNames;
   }
 
   tick();

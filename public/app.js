@@ -28,7 +28,8 @@ setInterval(() => socket.connected && Clock.sync(socket, 3), 30000);
 socket.on('state', (s) => {
   state = s;
   // Forget a saved identity that no longer exists (for example after the organizer re-imported the list).
-  if (me && !s.participants.some((p) => p.id === me.participantId)) { me = null; store.clear(); }
+  if (me && s.status !== 'idle' && !s.participants.some((p) => p.id === me.participantId)) { me = null; store.clear(); }
+  if (me && !me.name) { me = null; store.clear(); } // saved by an older version of this page
   render();
 });
 
@@ -36,15 +37,15 @@ socket.on('state', (s) => {
 
 $('identifyForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  const serial = $('serialInput').value.trim();
-  if (!serial) return;
-  socket.timeout(8000).emit('identify', { serial }, (err, res) => {
+  const name = $('nameInput').value.trim();
+  if (!name) return toast('Type your name.', 'error');
+  socket.timeout(8000).emit('identify', { name }, (err, res) => {
     if (err) return toast('No response from the server. Try again.', 'error');
     if (!res.ok) return toast(res.error, 'error');
-    me = { participantId: res.participantId, name: res.name, serial };
+    me = { participantId: res.participantId, label: res.label, name };
     store.set(me);
-    $('serialInput').value = '';
-    toast(`Welcome, ${res.name}!`, 'ok');
+    $('nameInput').value = '';
+    toast(`Welcome, ${res.name.split(' ')[0]}! Your bill is ${res.label}.`, 'ok');
     render();
   });
 });
@@ -75,10 +76,10 @@ $('modal').addEventListener('click', (e) => { if (e.target === $('modal')) close
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
 $('modalConfirm').addEventListener('click', () => {
-  if (!pendingGiftId || claiming || !state.current) return;
+  if (!pendingGiftId || claiming || !canPick()) return;
   claiming = true;
   $('modalConfirm').disabled = true;
-  const payload = { giftId: pendingGiftId, turnId: state.current.turnId, serial: me && me.serial, participantId: me && me.participantId };
+  const payload = { giftId: pendingGiftId, turnId: state.current ? state.current.turnId : null, name: me && me.name };
   socket.timeout(8000).emit('claim', payload, (err, res) => {
     claiming = false;
     $('modalConfirm').disabled = false;
@@ -92,6 +93,16 @@ $('modalConfirm').addEventListener('click', () => {
 function isMyTurn() {
   return !!(state && me && state.status === 'running' && state.current && state.current.participantId === me.participantId);
 }
+
+// Someone who missed their turn can pick as soon as they arrive (if the organizer allows it).
+function canLatePick() {
+  if (!state || !me || !state.settings.lateClaims) return false;
+  if (state.status !== 'running' && state.status !== 'finished') return false;
+  const mine = state.participants.find((p) => p.id === me.participantId);
+  return !!mine && (mine.status === 'skipped' || mine.status === 'queued') && state.gifts.some((g) => !g.claimedBy);
+}
+
+function canPick() { return isMyTurn() || canLatePick(); }
 
 // ---------- Rendering ----------
 
@@ -132,20 +143,28 @@ function render() {
   $('identified').classList.toggle('hidden', !me);
   if (me) {
     const mine = byId[me.participantId];
-    $('meName').textContent = mine ? mine.name : me.name;
-    $('meStatus').textContent = mine ? `pick #${mine.position}. ${statusText(mine, giftsById)}.` : '';
+    $('meName').textContent = mine ? mine.name : me.label;
+    $('meStatus').textContent = mine ? `pick #${mine.position}. ${statusText(mine, giftsById)}.` : "you're all set. Your place in the order shows when the draw goes live.";
   }
   const myTurn = isMyTurn();
-  $('yourTurn').classList.toggle('hidden', !myTurn);
-  document.body.classList.toggle('my-turn', myTurn);
-  if (!myTurn && pendingGiftId) closeModal();
+  const late = !myTurn && canLatePick();
+  $('yourTurn').classList.toggle('hidden', !(myTurn || late));
+  $('yourTurnText').innerHTML = myTurn
+    ? "<strong>It's your turn!</strong> Tap a gift below to choose it."
+    : '<strong>You missed your turn, but you can still pick.</strong> Tap any gift that\'s left.';
+  document.body.classList.toggle('my-turn', myTurn || late);
+  if (!(myTurn || late) && pendingGiftId) closeModal();
+  const giftsLeft = s.gifts.some((g) => !g.claimedBy);
+  $('finishedText').textContent = giftsLeft && s.settings.lateClaims
+    ? "Everyone's number has been called. If you missed your turn, type your name below to pick from what's left."
+    : 'Every claimed gift is shown below with its new owner.';
 
   // Gifts
   const left = s.gifts.filter((g) => !g.claimedBy).length;
   $('giftCount').textContent = `${left} of ${s.gifts.length} left`;
   $('gifts').innerHTML = s.gifts.map((g) => {
     const owner = g.claimedBy ? byId[g.claimedBy] : null;
-    const pickable = myTurn && !g.claimedBy;
+    const pickable = (myTurn || late) && !g.claimedBy;
     return `
       <article class="gift ${g.claimedBy ? 'claimed' : ''} ${pickable ? 'pickable' : ''}" data-id="${esc(g.id)}" ${pickable ? 'tabindex="0" role="button"' : ''}>
         <div class="gift-photo">${g.photo ? `<img src="${esc(g.photo)}" alt="${esc(g.name)}" loading="lazy">` : '<div class="no-photo">🎁</div>'}
@@ -162,9 +181,9 @@ function render() {
   $('order').innerHTML = s.participants.map((p) => `
     <li class="order-item st-${p.status} ${me && me.participantId === p.id ? 'is-me' : ''}">
       <span class="pos">${p.position}</span>
-      <span class="who">${esc(p.name)}${p.serial ? ` <span class="serial">${esc(p.serial)}</span>` : ''}${me && me.participantId === p.id ? ' <span class="you">you</span>' : ''}</span>
+      <span class="who">${esc(p.name)}${me && me.participantId === p.id ? ' <span class="you">you</span>' : ''}</span>
       <span class="chip chip-${p.status}">${esc(statusText(p, giftsById))}</span>
-    </li>`).join('') || '<li class="muted">No participants yet.</li>';
+    </li>`).join('') || `<li class="muted">${s.status === 'idle' ? `The draw order (${s.participantCount} bills) appears here when the draw goes live.` : 'No participants yet.'}</li>`;
 
   // Activity
   $('log').innerHTML = [...s.log].reverse().slice(0, 40).map((l) =>

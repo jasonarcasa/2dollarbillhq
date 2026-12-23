@@ -15,7 +15,8 @@ Dependencies: `express` and `socket.io`. Requires Node 18 or newer.
 
 - **Atomic claims.** Node runs one event at a time. A claim is checked and applied in a single synchronous step: the draw must be running, the claim must name the current turn's ID, the deadline must not have passed, the serial must match the person on the clock, and the gift must be unclaimed. Only after all of that does it record the claim, advance the turn and save. A second claim for the same gift or the same turn arrives after the first has finished and is rejected. In testing, 8 simultaneous claims produced exactly 1 success.
 - **Server clock.** The server stores each turn's deadline in its own clock and checks it every 200 ms. Timeouts happen on the server even if nobody has the page open. Browsers estimate how far their clock is from the server's (from several round trips, re-checked every 30 seconds) and only use that to *display* the countdown. A browser with a wrong clock still shows the right time.
-- **No participant login.** Each person proves who they are with the serial number on their own $2 bill. The page remembers it on that phone. Serials are hidden on the public page by default, so the draw order shows names only.
+- **No participant login.** Each person types their name (a first name is enough when it's unique) and the page remembers them on that phone. Names stay on the organizer page: the public page shows people by their bill's serial number, and the draw order appears only once the draw goes live.
+- **Missed turns.** Someone whose turn timed out can pick from the remaining gifts as soon as they arrive, without interrupting whoever is on the clock. The organizer can switch this off in Settings.
 - **Organizer passcode.** It's set as an environment variable on the server and checked on every organizer action.
 
 ## Files
@@ -41,8 +42,8 @@ public/style.css
     "startAt": "2026-12-23T23:00:00.000Z",  // scheduled start (UTC), or null
     "autoStart": false,                     // start automatically at startAt
     "turnSeconds": 300,
-    "showSerials": false,                   // show serials on the public page
-    "requireSerial": true                   // must enter own bill's serial to pick
+    "showNames": false,                     // false: the public page shows serials instead of names
+    "lateClaims": true                      // a skipped person can pick any time afterwards
   },
   "participants": [ { "id": "p_…", "serial": "F25296744A", "name": "Jordan Lee", "position": 1 } ],
   "gifts":        [ { "id": "g_…", "name": "Coffee sampler", "description": "…", "photo": "/photos/g_…-1766….jpg", "order": 1 } ],
@@ -116,7 +117,7 @@ Any host that runs a long-lived Node process with WebSockets and a persistent fo
 2. **Settings & backup:** set the event title and the scheduled start time. The turn length defaults to 300 seconds (5 minutes). Leave "must enter their bill's serial to pick" on. Turn on "start automatically" only if you won't be there to click Start.
 3. **Participants:** paste the draw order, one person per line, and click **Replace list**. Use `position, serial, name`, or `serial, name` in drawn order. You can paste straight from Google Sheets or Excel. Check the table afterwards and fix any name by editing it in place.
 4. **Gifts:** add each gift with a name, a short description and a photo. Photos are shrunk in your browser before upload, so phone photos are fine. Use the arrows to set the display order.
-5. Open the event link on your phone and enter one serial to check that it recognizes you. Then tap **Not you?** to clear it.
+5. Open the event link on your phone and type your name to check that it recognizes you. Then tap **Not you?** to clear it.
 6. **Settings & backup → Download backup.** Keep the file.
 
 ### Before the start
@@ -128,7 +129,7 @@ Any host that runs a long-lived Node process with WebSockets and a persistent fo
 
 - Click **Start draw**. Pick #1 goes on the clock with a 5-minute countdown that everyone sees.
 - The person on the clock sees "It's your turn!", taps a gift and confirms. The gift greys out with "Claimed by …" on every screen, and the next person goes on the clock.
-- If the clock runs out, that person is skipped. The draw order and activity feed show it, and the next person goes on the clock. A skipped person does not get another turn unless you give it back.
+- If the clock runs out, that person is skipped and the next person goes on the clock. When the skipped person shows up, they type their name and can pick right away from whatever is left.
 - The draw ends when every gift is claimed or everyone has had a turn.
 
 ### Organizer controls (Live control tab)
@@ -152,7 +153,7 @@ Any host that runs a long-lived Node process with WebSockets and a persistent fo
 
 ### If something goes wrong
 
-- **Someone typed the wrong serial or changed phones:** they tap **Not you?** and enter their serial again.
+- **Someone picked the wrong name or changed phones:** they tap **Not you?** and type their name again.
 - **Someone can't get on the page:** use **Claim for them** while they're on the clock.
 - **The server restarted:** the draw comes back paused with the same person on the clock and their remaining time. Click Resume.
 - **You moved to a new server:** use **Restore from backup** on the new server's organizer page.

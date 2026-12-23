@@ -37,20 +37,20 @@
     <section id="finished" class="hero hidden">
       <p class="eyebrow">The draw is complete</p>
       <div class="hero-name">Merry Christmas!</div>
-      <p class="muted">Every claimed gift is shown below with its new owner.</p>
+      <p class="muted" id="finishedText">Every claimed gift is shown below with its new owner.</p>
     </section>
 
     <!-- Your-turn banner -->
     <section id="yourTurn" class="your-turn hidden">
-      <strong>It's your turn!</strong> Tap a gift below to choose it.
+      <span id="yourTurnText"><strong>It's your turn!</strong> Tap a gift below to choose it.</span>
     </section>
 
     <!-- Identify yourself -->
     <section id="whoami" class="card whoami">
       <form id="identifyForm" class="identify">
-        <label for="serialInput"><strong>Which bill is yours?</strong> Enter the serial number on your $2 bill so this page knows it's you.</label>
-        <div class="row">
-          <input id="serialInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. F25296744A" maxlength="20">
+        <label for="nameInput"><strong>Who are you?</strong> Type your name so this page knows it's you.</label>
+        <div class="row identify-row">
+          <input id="nameInput" autocomplete="name" placeholder="Your name" maxlength="60">
           <button type="submit" class="btn btn-primary">That's me</button>
         </div>
       </form>

@@ -48,8 +48,8 @@ function defaultState() {
       startAt: null,         // ISO string
       autoStart: false,
       turnSeconds: 300,
-      showSerials: false,    // show full serials on the public page
-      requireSerial: true,   // participant must enter their bill's serial to pick
+      showNames: false,      // false: the public page shows serial numbers instead of names
+      lateClaims: true,      // someone who missed their turn can pick any time afterwards
     },
     participants: [],        // { id, serial, name, position }
     gifts: [],               // { id, name, description, photo, order }
@@ -97,6 +97,22 @@ const participant = (id) => state.participants.find((p) => p.id === id);
 const gift = (id) => state.gifts.find((g) => g.id === id);
 const giftOf = (pid) => Object.keys(state.draw.claims).find((gid) => state.draw.claims[gid].participantId === pid) || null;
 const unclaimedGifts = () => state.gifts.filter((g) => !state.draw.claims[g.id]);
+// What the public sees for a person: their serial, or their name if names are switched on.
+const label = (p) => (p ? (state.settings.showNames ? p.name : p.serial) : '?');
+const normName = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const firstWord = (v) => normName(v).split(' ')[0];
+// People say who they are by typing their name: their full name, or just their first name
+// when no one else shares it. Returns { p } or { error }.
+function findByName(input) {
+  const typed = normName(input);
+  if (!typed) return { error: 'Type your name.' };
+  const exact = state.participants.filter((x) => normName(x.name) === typed);
+  if (exact.length === 1) return { p: exact[0] };
+  const byFirst = state.participants.filter((x) => firstWord(x.name) === firstWord(typed));
+  if (byFirst.length === 1 && !typed.includes(' ')) return { p: byFirst[0] };
+  if (byFirst.length > 1) return { error: 'More than one person has that first name. Type your full name.' };
+  return { error: "That name isn't on the list. Check the spelling or ask the organizer." };
+}
 const turnMs = () => Math.max(10, Number(state.settings.turnSeconds) || 300) * 1000;
 
 function log(type, text) {
@@ -146,7 +162,7 @@ function beginTurn(pid, { paused = false } = {}) {
     deadline: paused ? null : now + turnMs(),
     remainingMs: paused ? turnMs() : null,
   };
-  log('turn', `${participant(pid).name} is on the clock.`);
+  log('turn', `${label(participant(pid))} is on the clock.`);
 }
 
 function finishDraw(reason) {
@@ -170,19 +186,35 @@ function advance() {
 
 function claimGift(giftId, pid, by) {
   state.draw.claims[giftId] = { participantId: pid, at: Date.now(), by };
-  const who = participant(pid).name;
+  const who = label(participant(pid));
   const what = gift(giftId).name;
-  log('claim', by === 'organizer' ? `${who} was given "${what}" by the organizer.` : `${who} picked "${what}".`);
+  const text = { organizer: `${who} was given "${what}" by the organizer.`, late: `${who} missed their turn earlier and picked "${what}".` }[by] || `${who} picked "${what}".`;
+  log('claim', text);
 }
 
 // ---------- Views sent to clients ----------
 
+function participantsView(forAdmin) {
+  const d = state.draw;
+  return [...state.participants].sort(byPosition).map((p) => ({
+    id: p.id,
+    name: forAdmin ? p.name : label(p),
+    position: p.position,
+    serial: forAdmin ? p.serial : null,
+    status: participantStatus(p),
+    giftId: giftOf(p.id),
+    skipReason: d.skipped[p.id] ? d.skipped[p.id].reason : null,
+  }));
+}
+
 function publicView() {
   const d = state.draw;
   const s = state.settings;
+  const hideOrder = d.status === 'idle'; // the draw order is revealed when the draw goes live
   return {
     serverNow: Date.now(),
-    settings: { title: s.title, startAt: s.startAt, turnSeconds: s.turnSeconds, showSerials: s.showSerials, requireSerial: s.requireSerial },
+    settings: { title: s.title, startAt: s.startAt, turnSeconds: s.turnSeconds, showNames: s.showNames, lateClaims: s.lateClaims },
+    participantCount: state.participants.length,
     status: d.status,
     current: d.current && {
       participantId: d.current.participantId,
@@ -191,16 +223,8 @@ function publicView() {
       deadline: d.current.deadline,
       remainingMs: d.current.remainingMs,
     },
-    upNext: upcoming(3),
-    participants: [...state.participants].sort(byPosition).map((p) => ({
-      id: p.id,
-      name: p.name,
-      position: p.position,
-      serial: s.showSerials ? p.serial : null,
-      status: participantStatus(p),
-      giftId: giftOf(p.id),
-      skipReason: d.skipped[p.id] ? d.skipped[p.id].reason : null,
-    })),
+    upNext: hideOrder ? [] : upcoming(3),
+    participants: hideOrder ? [] : participantsView(false),
     gifts: [...state.gifts].sort((a, b) => a.order - b.order).map((g) => ({
       id: g.id,
       name: g.name,
@@ -216,8 +240,8 @@ function publicView() {
 function adminView() {
   const v = publicView();
   v.settings = { ...state.settings };
-  const serials = Object.fromEntries(state.participants.map((p) => [p.id, p.serial]));
-  v.participants.forEach((p) => { p.serial = serials[p.id]; });
+  v.participants = participantsView(true);
+  v.upNext = upcoming(3);
   v.queue = [...state.draw.queue];
   return v;
 }
@@ -358,8 +382,8 @@ const adminActions = {
     if (typeof input.title === 'string') s.title = input.title.trim().slice(0, 120) || s.title;
     if ('startAt' in input) s.startAt = input.startAt ? new Date(input.startAt).toISOString() : null;
     if ('autoStart' in input) s.autoStart = !!input.autoStart;
-    if ('showSerials' in input) s.showSerials = !!input.showSerials;
-    if ('requireSerial' in input) s.requireSerial = !!input.requireSerial;
+    if ('showNames' in input) s.showNames = !!input.showNames;
+    if ('lateClaims' in input) s.lateClaims = !!input.lateClaims;
     if ('turnSeconds' in input) {
       const t = Math.round(Number(input.turnSeconds));
       if (!(t >= 10 && t <= 3600)) throw new Error('Turn length must be between 10 and 3600 seconds.');
@@ -497,7 +521,7 @@ const adminActions = {
     if (!d.current) throw new Error('Nobody is on the clock.');
     const pid = d.current.participantId;
     d.skipped[pid] = { at: Date.now(), reason: 'organizer' };
-    log('skip', `The organizer skipped ${participant(pid).name}.`);
+    log('skip', `The organizer skipped ${label(participant(pid))}.`);
     advance();
   },
 
@@ -507,7 +531,7 @@ const adminActions = {
     const ms = Math.round(Number(seconds) || 60) * 1000;
     if (d.status === 'paused') d.current.remainingMs = Math.max(1000, d.current.remainingMs + ms);
     else d.current.deadline = Math.max(Date.now() + 1000, d.current.deadline + ms);
-    log('system', `The organizer ${ms >= 0 ? 'added' : 'removed'} ${Math.abs(ms / 1000)} seconds for ${participant(d.current.participantId).name}.`);
+    log('system', `The organizer ${ms >= 0 ? 'added' : 'removed'} ${Math.abs(ms / 1000)} seconds for ${label(participant(d.current.participantId))}.`);
   },
 
   restartTimer() {
@@ -515,7 +539,7 @@ const adminActions = {
     if (!d.current) throw new Error('Nobody is on the clock.');
     if (d.status === 'paused') d.current.remainingMs = turnMs();
     else d.current.deadline = Date.now() + turnMs();
-    log('system', `The organizer restarted the clock for ${participant(d.current.participantId).name}.`);
+    log('system', `The organizer restarted the clock for ${label(participant(d.current.participantId))}.`);
   },
 
   // Pick a gift for whoever is on the clock (for someone without a phone, for example).
@@ -550,7 +574,7 @@ const adminActions = {
     if (!c) throw new Error('That gift is not claimed.');
     delete d.claims[giftId];
     d.skipped[c.participantId] = { at: Date.now(), reason: 'released' };
-    log('system', `The organizer put "${gift(giftId).name}" back. ${participant(c.participantId).name} can be given their turn back.`);
+    log('system', `The organizer put "${gift(giftId).name}" back. ${label(participant(c.participantId))} can be given their turn back.`);
   },
 
   // Let someone pick after the current turn (a timeout override).
@@ -563,7 +587,7 @@ const adminActions = {
     if (d.status === 'idle') throw new Error('Start the draw first.');
     d.queue = d.queue.filter((id) => id !== participantId);
     d.queue.push(participantId);
-    log('system', `The organizer gave ${p.name} their turn back. They pick next.`);
+    log('system', `The organizer gave ${label(p)} their turn back. They pick next.`);
     if (d.status === 'finished') {
       if (unclaimedGifts().length === 0) throw new Error('There are no gifts left to pick.');
       d.status = 'running';
@@ -587,7 +611,7 @@ const adminActions = {
     if (d.current && d.current.participantId === participantId) throw new Error(`${p.name} is already on the clock.`);
     if (d.current) d.queue.unshift(d.current.participantId);
     if (d.status === 'finished') { d.status = 'running'; d.finishedAt = null; }
-    log('system', `The organizer handed the turn to ${p.name}.`);
+    log('system', `The organizer handed the turn to ${label(p)}.`);
     beginTurn(participantId, { paused: d.status === 'paused' });
   },
 };
@@ -629,11 +653,10 @@ io.on('connection', (socket) => {
   socket.on('identify', (data, cb) => {
     if (typeof cb !== 'function') return;
     if (tooManyAttempts()) return cb({ ok: false, error: 'Too many tries. Wait a minute and try again.' });
-    const serial = normSerial(data && data.serial);
-    const p = state.participants.find((x) => x.serial === serial);
-    if (!p) return cb({ ok: false, error: 'That serial number is not on the list. Check your bill.' });
+    const { p, error } = findByName(data && data.name);
+    if (!p) return cb({ ok: false, error });
     attempts.count = Math.max(0, attempts.count - 1);
-    cb({ ok: true, participantId: p.id, name: p.name, position: p.position });
+    cb({ ok: true, participantId: p.id, name: p.name, label: label(p) });
   });
 
   // The claim. Everything from the checks to the save runs synchronously, so it is atomic.
@@ -641,23 +664,38 @@ io.on('connection', (socket) => {
     const reply = typeof cb === 'function' ? cb : () => {};
     const d = state.draw;
     const { giftId, turnId } = data || {};
-    if (d.status !== 'running' || !d.current) return reply({ ok: false, error: d.status === 'paused' ? 'The draw is paused.' : 'Nobody is picking right now.' });
-    if (d.current.turnId !== turnId) return reply({ ok: false, error: 'This turn has ended.' });
-    if (Date.now() >= d.current.deadline) return reply({ ok: false, error: 'Time is up for this turn.' });
-    const p = participant(d.current.participantId);
-    if (state.settings.requireSerial) {
-      if (normSerial(data.serial) !== p.serial) {
-        if (tooManyAttempts()) return reply({ ok: false, error: 'Too many tries. Ask the organizer for help.' });
-        return reply({ ok: false, error: `Only ${p.name} can pick right now, using the serial number on their bill.` });
-      }
-    } else if (data.participantId !== p.id) {
-      return reply({ ok: false, error: `It's ${p.name}'s turn.` });
+    const { p, error } = findByName(data && data.name);
+    if (!p) {
+      if (tooManyAttempts()) return reply({ ok: false, error: 'Too many tries. Ask the organizer for help.' });
+      return reply({ ok: false, error });
     }
     const g = gift(giftId);
     if (!g) return reply({ ok: false, error: 'Gift not found.' });
-    if (d.claims[giftId]) return reply({ ok: false, error: 'Someone already claimed that gift.' });
-    claimGift(giftId, p.id, 'self');
-    advance();
+    if (giftOf(p.id)) return reply({ ok: false, error: 'You already have a gift.' });
+    if (d.status === 'idle') return reply({ ok: false, error: "The draw hasn't started yet." });
+    if (d.status === 'paused') return reply({ ok: false, error: 'The draw is paused.' });
+
+    const onClock = d.current && d.current.participantId === p.id;
+    const status = participantStatus(p);
+    if (onClock) {
+      if (d.status !== 'running') return reply({ ok: false, error: 'The draw is not running.' });
+      if (d.current.turnId !== turnId) return reply({ ok: false, error: 'This turn has ended.' });
+      if (Date.now() >= d.current.deadline) return reply({ ok: false, error: 'Time is up for this turn.' });
+      if (d.claims[giftId]) return reply({ ok: false, error: 'Someone already claimed that gift.' });
+      claimGift(giftId, p.id, 'self');
+      advance();
+    } else if (state.settings.lateClaims && (status === 'skipped' || status === 'queued')) {
+      // Missed their turn earlier: they can pick now without waiting, and the current turn carries on.
+      if (d.claims[giftId]) return reply({ ok: false, error: 'Someone already claimed that gift.' });
+      claimGift(giftId, p.id, 'late');
+      d.queue = d.queue.filter((id) => id !== p.id);
+      delete d.skipped[p.id];
+      if (unclaimedGifts().length === 0 && d.current) advance(); // nothing left for whoever is on the clock
+    } else if (status === 'waiting') {
+      return reply({ ok: false, error: `It's not your turn yet. You're pick #${p.position}.` });
+    } else {
+      return reply({ ok: false, error: "You can't pick right now." });
+    }
     commit();
     reply({ ok: true, giftName: g.name });
   });
@@ -688,7 +726,7 @@ setInterval(() => {
   if (d.status === 'running' && d.current && d.current.deadline && now >= d.current.deadline) {
     const pid = d.current.participantId;
     d.skipped[pid] = { at: now, reason: 'timeout' };
-    log('skip', `${participant(pid).name} ran out of time and was skipped.`);
+    log('skip', `${label(participant(pid))} ran out of time and was skipped.`);
     advance();
     commit();
   } else if (d.status === 'idle' && state.settings.autoStart && state.settings.startAt &&

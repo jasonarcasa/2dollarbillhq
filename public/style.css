@@ -61,6 +61,7 @@ code { background: #f1ece1; padding: 2px 6px; border-radius: 6px; font-size: .9e
 .card.narrow { max-width: 420px; margin: 40px auto; }
 .whoami { margin-top: 0; }
 .identify label { display: block; margin-bottom: 8px; }
+
 .identified { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 /* Layout */

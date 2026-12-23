@@ -99,7 +99,7 @@
       <section data-panel="people" class="panel hidden">
         <div class="card">
           <h2>Import the draw order</h2>
-          <p class="muted small">One person per line, in draw order. Use <code>position, serial, name</code> or just <code>serial, name</code> (the line order becomes the draw position). Commas, tabs or semicolons all work, so you can paste straight from a spreadsheet.</p>
+          <p class="muted small">One person per line, in draw order: <code>position, serial, name</code>. People confirm who they are by typing their name, so the name is needed. Names stay on this page; the public page shows serial numbers unless you switch names on in Settings.</p>
           <textarea id="importText" rows="8" placeholder="1, F25296744A, Jordan Lee&#10;2, F25296702A, Priya Shah&#10;3, F25296788A, Sam Ortiz"></textarea>
           <div class="row">
             <button class="btn btn-primary" id="importReplace" type="button">Replace list</button>
@@ -146,8 +146,8 @@
             <label>Scheduled start (your local time) <input id="setStart" type="datetime-local"></label>
             <label class="check"><input id="setAuto" type="checkbox"> Start the draw automatically at the scheduled time</label>
             <label>Turn length (seconds) <input id="setTurn" type="number" min="10" max="3600"></label>
-            <label class="check"><input id="setRequire" type="checkbox"> Participants must enter their bill's serial number to pick (recommended)</label>
-            <label class="check"><input id="setShow" type="checkbox"> Show serial numbers on the public page</label>
+            <label class="check"><input id="setLate" type="checkbox"> People who miss their turn can still pick any time afterwards</label>
+            <label class="check"><input id="setShow" type="checkbox"> Show names on the public page (otherwise people appear by serial number)</label>
             <button class="btn btn-primary" type="submit">Save settings</button>
           </form>
         </div>
