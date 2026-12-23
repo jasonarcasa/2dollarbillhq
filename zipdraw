@@ -1,0 +1,1971 @@
+{
+  "name": "gift-draw",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "gift-draw",
+      "version": "1.0.0",
+      "dependencies": {
+        "express": "^4.21.2",
+        "socket.io": "^4.8.1"
+      },
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@socket.io/component-emitter": {
+      "version": "3.1.2",
+      "resolved": "https://registry.npmjs.org/@socket.io/component-emitter/-/component-emitter-3.1.2.tgz",
+      "integrity": "sha512-9BCxFwvbGg/RsZK9tjXd8s4UcwR0MWeFQ1XEKIQVVvAGJyINdrqKMcTRyLoK8Rse1GjzLV9cwjWV1olXRWEXVA==",
+      "license": "MIT"
+    },
+    "node_modules/@types/cors": {
+      "version": "2.8.19",
+      "resolved": "https://registry.npmjs.org/@types/cors/-/cors-2.8.19.tgz",
+      "integrity": "sha512-mFNylyeyqN93lfe/9CSxOGREz8cpzAhH+E93xJ4xWQf62V8sQ/24reV2nyzUWM6H6Xji+GGHpkbLe7pVoUEskg==",
+      "license": "MIT",
+      "dependencies": {
+        "@types/node": "*"
+      }
+    },
+    "node_modules/@types/node": {
+      "version": "26.6.12",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
+      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
+      "license": "MIT",
+      "dependencies": {
+        "undici-types": "~8.9.0"
+      }
+    },
+    "node_modules/@types/ws": {
+      "version": "8.18.2",
+      "resolved": "https://registry.npmjs.org/@types/ws/-/ws-8.18.2.tgz",
+      "integrity": "sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==",
+      "license": "MIT",
+      "dependencies": {
+        "@types/node": "*"
+      }
+    },
+    "node_modules/accepts": {
+      "version": "1.3.9",
+      "resolved": "https://registry.npmjs.org/accepts/-/accepts-1.3.9.tgz",
+      "integrity": "sha512-rE953YTErUDjIGLSJLf0OXT8AsdAFY8mI6ghNtJxWLNz5LqNYWCIJ8QfIZlDQI+QtmVUOGB59UrxMVdZ1Kni9Q==",
+      "license": "MIT",
+      "dependencies": {
+        "mime-types": "~2.1.34",
+        "negotiator": "~0.6.5"
+      },
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/array-flatten": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/array-flatten/-/array-flatten-1.1.1.tgz",
+      "integrity": "sha512-PCVAQswWemu6UdxsDFFX/+gVeYqKAod3D3UVm91jHwynguOwAvYPhx8nNlM++NqRcK6CxxpUafjmhIdKiHibqg==",
+      "license": "MIT"
+    },
+    "node_modules/body-parser": {
+      "version": "1.20.9",
+      "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-1.20.9.tgz",
+      "integrity": "sha512-FISIQxV5u91Y9gvuFq3q/tA/qTqLJn3AhRcEvyozyhJTh5OBFFtv827AdHU7Rbyct4r+Ba1/99oFa1Y3yuFsdw==",
+      "license": "MIT",
+      "dependencies": {
+        "bytes": "~3.1.2",
+        "content-type": "~1.0.5",
+        "debug": "2.6.9",
+        "depd": "2.0.0",
+        "destroy": "~1.2.0",
+        "http-errors": "~2.0.1",
+        "iconv-lite": "~0.4.24",
+        "on-finished": "~2.4.1",
+        "qs": "~6.16.0",
+        "raw-body": "~2.5.3",
+        "type-is": "~1.6.18",
+        "unpipe": "~1.0.0"
+      },
+      "engines": {
+        "node": ">= 0.8",
+        "npm": "1.2.8000 || >= 1.4.16"
+      }
+    },
+    "node_modules/bytes": {
+      "version": "3.1.2",
+      "resolved": "https://registry.npmjs.org/bytes/-/bytes-3.1.2.tgz",
+      "integrity": "sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/call-bind-apply-helpers": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
+      "integrity": "sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0",
+        "function-bind": "^1.1.2"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/call-bound": {
+      "version": "1.0.4",
+      "resolved": "https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz",
+      "integrity": "sha512-+ys997U96po4Kx/ABpBCqhA9EuxJaQWDQg7295H4hBphv3IZg0boBKuwYpt4YXp6MZ5AmZQnU/tyMTlRpaSejg==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bind-apply-helpers": "^1.0.2",
+        "get-intrinsic": "^1.3.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/content-disposition": {
+      "version": "0.5.4",
+      "resolved": "https://registry.npmjs.org/content-disposition/-/content-disposition-0.5.4.tgz",
+      "integrity": "sha512-FveZTNuGw04cxlAiWbzi6zTAL/lhehaWbTtgluJh4/E95DqMwTmha3KZN1aAWA8cFIhHzMZUvLevkw5Rqk+tSQ==",
+      "license": "MIT",
+      "dependencies": {
+        "safe-buffer": "5.2.1"
+      },
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/content-type": {
+      "version": "1.0.5",
+      "resolved": "https://registry.npmjs.org/content-type/-/content-type-1.0.5.tgz",
+      "integrity": "sha512-nTjqfcBFEipKdXCv4YDQWCfmcLZKm81ldF0pAopTvyrFGVbcR6P/VAAd5G7N+0tTr8QqiU0tFadD6FK4NtJwOA==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/cookie": {
+      "version": "0.7.2",
+      "resolved": "https://registry.npmjs.org/cookie/-/cookie-0.7.2.tgz",
+      "integrity": "sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/cookie-signature": {
+      "version": "1.0.7",
+      "resolved": "https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.0.7.tgz",
+      "integrity": "sha512-NXdYc3dLr47pBkpUCHtKSwIOQXLVn8dZEuywboCOJY/osA0wFSLlSawr3KN8qXJEyX66FcONTH8EIlVuK0yyFA==",
+      "license": "MIT"
+    },
+    "node_modules/cors": {
+      "version": "2.8.6",
+      "resolved": "https://registry.npmjs.org/cors/-/cors-2.8.6.tgz",
+      "integrity": "sha512-tJtZBBHA6vjIAaF6EnIaq6laBBP9aq/Y3ouVJjEfoHbRBcHBAHYcMh/w8LDrk2PvIMMq8gmopa5D4V8RmbrxGw==",
+      "license": "MIT",
+      "dependencies": {
+        "object-assign": "^4",
+        "vary": "^1"
+      },
+      "engines": {
+        "node": ">= 0.10"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/debug": {
+      "version": "2.6.9",
+      "resolved": "https://registry.npmjs.org/debug/-/debug-2.6.9.tgz",
+      "integrity": "sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==",
+      "license": "MIT",
+      "dependencies": {
+        "ms": "2.0.0"
+      }
+    },
+    "node_modules/depd": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/depd/-/depd-2.0.0.tgz",
+      "integrity": "sha512-g7nH6P6dyDioJogAAGprGpCtVImJhpPk/roCzdb3fIh61/s/nPsfR6onyMwkCAR/OlC3yBC0lESvUoQEAssIrw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/destroy": {
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/destroy/-/destroy-1.2.0.tgz",
+      "integrity": "sha512-2sJGJTaXIIaR1w4iJSNoN0hnMY7Gpc/n8D4qSCJw8QqFWXf7cuAgnEHxBpweaVcPevC2l3KpjYCx3NypQQgaJg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8",
+        "npm": "1.2.8000 || >= 1.4.16"
+      }
+    },
+    "node_modules/dunder-proto": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
+      "integrity": "sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bind-apply-helpers": "^1.0.1",
+        "es-errors": "^1.3.0",
+        "gopd": "^1.2.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/ee-first": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz",
+      "integrity": "sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==",
+      "license": "MIT"
+    },
+    "node_modules/encodeurl": {
+      "version": "2.0.3",
+      "resolved": "https://registry.npmjs.org/encodeurl/-/encodeurl-2.0.3.tgz",
+      "integrity": "sha512-mIteYONiEfc4xWf2F1WXovh1c8npzS00vNeiUPdwFF+QlVJni+gNvpQltLMQhob8rew/bWWc/bGTuUr0EUGt0w==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/engine.io": {
+      "version": "6.6.13",
+      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.13.tgz",
+      "integrity": "sha512-KoGsH77uceU1N1dyTEYgHTsEk9aEpwraBlzGtgph/OiCX5v3S27h/uwqKi8K2QLxWNoHDKWE/jW0bWbQrwwSmQ==",
+      "license": "MIT",
+      "dependencies": {
+        "@types/cors": "^2.8.12",
+        "@types/node": ">=10.0.0",
+        "@types/ws": "^8.5.12",
+        "accepts": "~1.3.4",
+        "cookie": "~0.7.2",
+        "cors": "~2.8.5",
+        "debug": "~4.4.1",
+        "engine.io-parser": "~5.2.1",
+        "ws": "^8.23.0"
+      },
+      "engines": {
+        "node": ">=10.2.0"
+      }
+    },
+    "node_modules/engine.io-parser": {
+      "version": "5.2.3",
+      "resolved": "https://registry.npmjs.org/engine.io-parser/-/engine.io-parser-5.2.3.tgz",
+      "integrity": "sha512-HqD3yTBfnBxIrbnM1DoD6Pcq8NECnh8d4As1Qgh0z5Gg3jRRIqijury0CL3ghu/edArpUYiYqQiDUQBIs4np3Q==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=10.0.0"
+      }
+    },
+    "node_modules/engine.io/node_modules/debug": {
+      "version": "4.4.3",
+      "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+      "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
+      "license": "MIT",
+      "dependencies": {
+        "ms": "^2.1.3"
+      },
+      "engines": {
+        "node": ">=6.0"
+      },
+      "peerDependenciesMeta": {
+        "supports-color": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/engine.io/node_modules/ms": {
+      "version": "2.1.3",
+      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "license": "MIT"
+    },
+    "node_modules/es-define-property": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz",
+      "integrity": "sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/es-errors": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
+      "integrity": "sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/es-object-atoms": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz",
+      "integrity": "sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/escape-html": {
+      "version": "1.0.3",
+      "resolved": "https://registry.npmjs.org/escape-html/-/escape-html-1.0.3.tgz",
+      "integrity": "sha512-NiSupZ4OeuGwr68lGIeym/ksIZMJodUGOSCZ/FSnTxcrekbvqrgdUxlJOMpijaKZVjAJrWrGs/6Jy8OMuyj9ow==",
+      "license": "MIT"
+    },
+    "node_modules/etag": {
+      "version": "1.8.1",
+      "resolved": "https://registry.npmjs.org/etag/-/etag-1.8.1.tgz",
+      "integrity": "sha512-aIL5Fx7mawVa300al2BnEE4iNvo1qETxLrPI/o05L7z6go7fCw1J6EQmbK4FmJ2AS7kgVF/KEZWufBfdClMcPg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/express": {
+      "version": "4.22.3",
+      "resolved": "https://registry.npmjs.org/express/-/express-4.22.3.tgz",
+      "integrity": "sha512-Bdcs4+3qlpVlx2NRn6fgX2Ue2/gGRaPeawebgclM0ERSCqDpA+owF1fdPwjJUTAJWMTuAaxjDf+hzb0/4eKvvw==",
+      "license": "MIT",
+      "dependencies": {
+        "accepts": "~1.3.8",
+        "array-flatten": "1.1.1",
+        "body-parser": "~1.20.5",
+        "content-disposition": "~0.5.4",
+        "content-type": "~1.0.4",
+        "cookie": "~0.7.1",
+        "cookie-signature": "~1.0.6",
+        "debug": "2.6.9",
+        "depd": "2.0.0",
+        "encodeurl": "~2.0.0",
+        "escape-html": "~1.0.3",
+        "etag": "~1.8.1",
+        "finalhandler": "~1.3.1",
+        "fresh": "~0.5.2",
+        "http-errors": "~2.0.0",
+        "merge-descriptors": "1.0.3",
+        "methods": "~1.1.2",
+        "on-finished": "~2.4.1",
+        "parseurl": "~1.3.3",
+        "path-to-regexp": "~0.1.13",
+        "proxy-addr": "~2.0.7",
+        "qs": "~6.16.0",
+        "range-parser": "~1.2.1",
+        "safe-buffer": "5.2.1",
+        "send": "~0.19.0",
+        "serve-static": "~1.16.2",
+        "setprototypeof": "1.2.0",
+        "statuses": "~2.0.1",
+        "type-is": "~1.6.18",
+        "utils-merge": "1.0.1",
+        "vary": "~1.1.2"
+      },
+      "engines": {
+        "node": ">= 0.10.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/finalhandler": {
+      "version": "1.3.2",
+      "resolved": "https://registry.npmjs.org/finalhandler/-/finalhandler-1.3.2.tgz",
+      "integrity": "sha512-aA4RyPcd3badbdABGDuTXCMTtOneUCAYH/gxoYRTZlIJdF0YPWuGqiAsIrhNnnqdXGswYk6dGujem4w80UJFhg==",
+      "license": "MIT",
+      "dependencies": {
+        "debug": "2.6.9",
+        "encodeurl": "~2.0.0",
+        "escape-html": "~1.0.3",
+        "on-finished": "~2.4.1",
+        "parseurl": "~1.3.3",
+        "statuses": "~2.0.2",
+        "unpipe": "~1.0.0"
+      },
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/forwarded": {
+      "version": "0.2.0",
+      "resolved": "https://registry.npmjs.org/forwarded/-/forwarded-0.2.0.tgz",
+      "integrity": "sha512-buRG0fpBtRHSTCOASe6hD258tEubFoRLb4ZNA6NxMVHNw2gOcwHo9wyablzMzOA5z9xA9L1KNjk/Nt6MT9aYow==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/fresh": {
+      "version": "0.5.2",
+      "resolved": "https://registry.npmjs.org/fresh/-/fresh-0.5.2.tgz",
+      "integrity": "sha512-zJ2mQYM18rEFOudeV4GShTGIQ7RbzA7ozbU9I/XBpm7kqgMywgmylMwXHxZJmkVoYkna9d2pVXVXPdYTP9ej8Q==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/function-bind": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz",
+      "integrity": "sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==",
+      "license": "MIT",
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/get-intrinsic": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz",
+      "integrity": "sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bind-apply-helpers": "^1.0.2",
+        "es-define-property": "^1.0.1",
+        "es-errors": "^1.3.0",
+        "es-object-atoms": "^1.1.1",
+        "function-bind": "^1.1.2",
+        "get-proto": "^1.0.1",
+        "gopd": "^1.2.0",
+        "has-symbols": "^1.1.0",
+        "hasown": "^2.0.2",
+        "math-intrinsics": "^1.1.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/get-proto": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz",
+      "integrity": "sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==",
+      "license": "MIT",
+      "dependencies": {
+        "dunder-proto": "^1.0.1",
+        "es-object-atoms": "^1.0.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/gopd": {
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz",
+      "integrity": "sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/has-symbols": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
+      "integrity": "sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/hasown": {
+      "version": "2.0.4",
+      "resolved": "https://registry.npmjs.org/hasown/-/hasown-2.0.4.tgz",
+      "integrity": "sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==",
+      "license": "MIT",
+      "dependencies": {
+        "function-bind": "^1.1.2"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/http-errors": {
+      "version": "2.0.1",
+      "resolved": "https://registry.npmjs.org/http-errors/-/http-errors-2.0.1.tgz",
+      "integrity": "sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ==",
+      "license": "MIT",
+      "dependencies": {
+        "depd": "~2.0.0",
+        "inherits": "~2.0.4",
+        "setprototypeof": "~1.2.0",
+        "statuses": "~2.0.2",
+        "toidentifier": "~1.0.1"
+      },
+      "engines": {
+        "node": ">= 0.8"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/iconv-lite": {
+      "version": "0.4.24",
+      "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.4.24.tgz",
+      "integrity": "sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==",
+      "license": "MIT",
+      "dependencies": {
+        "safer-buffer": ">= 2.1.2 < 3"
+      },
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "node_modules/inherits": {
+      "version": "2.0.4",
+      "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+      "integrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==",
+      "license": "ISC"
+    },
+    "node_modules/ipaddr.js": {
+      "version": "1.9.1",
+      "resolved": "https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.9.1.tgz",
+      "integrity": "sha512-0KI/607xoxSToH7GjN1FfSbLoU0+btTicjsQSWQlh/hZykN8KpmMf7uYwPW3R+akZ6R/w18ZlXSHBYXiYUPO3g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.10"
+      }
+    },
+    "node_modules/math-intrinsics": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
+      "integrity": "sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/media-typer": {
+      "version": "0.3.0",
+      "resolved": "https://registry.npmjs.org/media-typer/-/media-typer-0.3.0.tgz",
+      "integrity": "sha512-dq+qelQ9akHpcOl/gUVRTxVIOkAJ1wR3QAvb4RsVjS8oVoFjDGTc679wJYmUmknUF5HwMLOgb5O+a3KxfWapPQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/merge-descriptors": {
+      "version": "1.0.3",
+      "resolved": "https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-1.0.3.tgz",
+      "integrity": "sha512-gaNvAS7TZ897/rVaZ0nMtAyxNyi/pdbjbAwUpFQpN70GqnVfOiXpeUUMKRBmzXaSQ8DdTX4/0ms62r2K+hE6mQ==",
+      "license": "MIT",
+      "funding": {
+        "url": "https://github.com/sponsors/sindresorhus"
+      }
+    },
+    "node_modules/methods": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/methods/-/methods-1.1.2.tgz",
+      "integrity": "sha512-iclAHeNqNm68zFtnZ0e+1L2yUIdvzNoauKU4WBA3VvH/vPFieF7qfRlwUZU+DA9P9bPXIS90ulxoUoCH23sV2w==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/mime": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/mime/-/mime-1.6.0.tgz",
+      "integrity": "sha512-x0Vn8spI+wuJ1O6S7gnbaQg8Pxh4NNHb7KSINmEWKiPE4RKOplvijn+NkmYmmRgP68mc70j2EbeTFRsrswaQeg==",
+      "license": "MIT",
+      "bin": {
+        "mime": "cli.js"
+      },
+      "engines": {
+        "node": ">=4"
+      }
+    },
+    "node_modules/mime-db": {
+      "version": "1.52.0",
+      "resolved": "https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz",
+      "integrity": "sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/mime-types": {
+      "version": "2.1.35",
+      "resolved": "https://registry.npmjs.org/mime-types/-/mime-types-2.1.35.tgz",
+      "integrity": "sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==",
+      "license": "MIT",
+      "dependencies": {
+        "mime-db": "1.52.0"
+      },
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/ms": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz",
+      "integrity": "sha512-Tpp60P6IUJDTuOq/5Z8cdskzJujfwqfOTkrwIwj7IRISpnkJnT6SyJ4PCPnGMoFjC9ddhal5KVIYtAt97ix05A==",
+      "license": "MIT"
+    },
+    "node_modules/negotiator": {
+      "version": "0.6.5",
+      "resolved": "https://registry.npmjs.org/negotiator/-/negotiator-0.6.5.tgz",
+      "integrity": "sha512-vW9jHoEh5h9LhFq1ty5UHkTKj41A4KXFxNhGt9NjLgftg+90zM0JztED16gRa9p+b/8R36ACwBTomlsQVgXnFQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/object-assign": {
+      "version": "4.1.1",
+      "resolved": "https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz",
+      "integrity": "sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "node_modules/object-inspect": {
+      "version": "1.14.0",
+      "resolved": "https://registry.npmjs.org/object-inspect/-/object-inspect-1.14.0.tgz",
+      "integrity": "sha512-IVgHNlp/jwQX271+Xzoq9LZNTWXxZK+cEOrGBOBxXNbn7fapnZ+Ts6TVMgNOuAezwG2wdtnMX97tTPK6VEnuOQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/on-finished": {
+      "version": "2.4.2",
+      "resolved": "https://registry.npmjs.org/on-finished/-/on-finished-2.4.2.tgz",
+      "integrity": "sha512-ATWUv387i+nLD49EiDoOft5scf32Vsdz3ktrQJG9bi7jRFmaXTssvyvj1EmeKVVgvesbqUtvQQvaS2TpTukAZQ==",
+      "license": "MIT",
+      "dependencies": {
+        "ee-first": "1.1.1"
+      },
+      "engines": {
+        "node": ">= 0.8"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/parseurl": {
+      "version": "1.3.3",
+      "resolved": "https://registry.npmjs.org/parseurl/-/parseurl-1.3.3.tgz",
+      "integrity": "sha512-CiyeOxFT/JZyN5m0z9PfXw4SCBJ6Sygz1Dpl0wqjlhDEGGBP1GnsUVEL0p63hoG1fcj3fHynXi9NYO4nWOL+qQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/path-to-regexp": {
+      "version": "0.1.13",
+      "resolved": "https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-0.1.13.tgz",
+      "integrity": "sha512-A/AGNMFN3c8bOlvV9RreMdrv7jsmF9XIfDeCd87+I8RNg6s78BhJxMu69NEMHBSJFxKidViTEdruRwEk/WIKqA==",
+      "license": "MIT"
+    },
+    "node_modules/proxy-addr": {
+      "version": "2.0.8",
+      "resolved": "https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.8.tgz",
+      "integrity": "sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==",
+      "license": "MIT",
+      "dependencies": {
+        "forwarded": "0.2.0",
+        "ipaddr.js": "1.9.1"
+      },
+      "engines": {
+        "node": ">= 0.10"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/qs": {
+      "version": "6.16.3",
+      "resolved": "https://registry.npmjs.org/qs/-/qs-6.16.3.tgz",
+      "integrity": "sha512-sW09qAaIaVrB8p5tTWxx32sY5b0gZnF2tMBX/vwlv4iv5lvri8GnpYWKRKunDgrOF0YgjFZOPvUh8/QMmYhoww==",
+      "license": "BSD-3-Clause",
+      "dependencies": {
+        "es-define-property": "^1.0.1",
+        "side-channel": "^1.1.1"
+      },
+      "engines": {
+        "node": ">=0.6"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/range-parser": {
+      "version": "1.2.1",
+      "resolved": "https://registry.npmjs.org/range-parser/-/range-parser-1.2.1.tgz",
+      "integrity": "sha512-Hrgsx+orqoygnmhFbKaHE6c296J+HTAQXoxEF6gNupROmmGJRoyzfG3ccAveqCBrwr/2yxQ5BVd/GTl5agOwSg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/raw-body": {
+      "version": "2.5.3",
+      "resolved": "https://registry.npmjs.org/raw-body/-/raw-body-2.5.3.tgz",
+      "integrity": "sha512-s4VSOf6yN0rvbRZGxs8Om5CWj6seneMwK3oDb4lWDH0UPhWcxwOWw5+qk24bxq87szX1ydrwylIOp2uG1ojUpA==",
+      "license": "MIT",
+      "dependencies": {
+        "bytes": "~3.1.2",
+        "http-errors": "~2.0.1",
+        "iconv-lite": "~0.4.24",
+        "unpipe": "~1.0.0"
+      },
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/safe-buffer": {
+      "version": "5.2.1",
+      "resolved": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz",
+      "integrity": "sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==",
+      "funding": [
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/feross"
+        },
+        {
+          "type": "patreon",
+          "url": "https://www.patreon.com/feross"
+        },
+        {
+          "type": "consulting",
+          "url": "https://feross.org/support"
+        }
+      ],
+      "license": "MIT"
+    },
+    "node_modules/safer-buffer": {
+      "version": "2.1.2",
+      "resolved": "https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz",
+      "integrity": "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==",
+      "license": "MIT"
+    },
+    "node_modules/send": {
+      "version": "0.19.2",
+      "resolved": "https://registry.npmjs.org/send/-/send-0.19.2.tgz",
+      "integrity": "sha512-VMbMxbDeehAxpOtWJXlcUS5E8iXh6QmN+BkRX1GARS3wRaXEEgzCcB10gTQazO42tpNIya8xIyNx8fll1OFPrg==",
+      "license": "MIT",
+      "dependencies": {
+        "debug": "2.6.9",
+        "depd": "2.0.0",
+        "destroy": "1.2.0",
+        "encodeurl": "~2.0.0",
+        "escape-html": "~1.0.3",
+        "etag": "~1.8.1",
+        "fresh": "~0.5.2",
+        "http-errors": "~2.0.1",
+        "mime": "1.6.0",
+        "ms": "2.1.3",
+        "on-finished": "~2.4.1",
+        "range-parser": "~1.2.1",
+        "statuses": "~2.0.2"
+      },
+      "engines": {
+        "node": ">= 0.8.0"
+      }
+    },
+    "node_modules/send/node_modules/ms": {
+      "version": "2.1.3",
+      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "license": "MIT"
+    },
+    "node_modules/serve-static": {
+      "version": "1.16.3",
+      "resolved": "https://registry.npmjs.org/serve-static/-/serve-static-1.16.3.tgz",
+      "integrity": "sha512-x0RTqQel6g5SY7Lg6ZreMmsOzncHFU7nhnRWkKgWuMTu5NN0DR5oruckMqRvacAN9d5w6ARnRBXl9xhDCgfMeA==",
+      "license": "MIT",
+      "dependencies": {
+        "encodeurl": "~2.0.0",
+        "escape-html": "~1.0.3",
+        "parseurl": "~1.3.3",
+        "send": "~0.19.1"
+      },
+      "engines": {
+        "node": ">= 0.8.0"
+      }
+    },
+    "node_modules/setprototypeof": {
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/setprototypeof/-/setprototypeof-1.2.0.tgz",
+      "integrity": "sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==",
+      "license": "ISC"
+    },
+    "node_modules/side-channel": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/side-channel/-/side-channel-1.1.1.tgz",
+      "integrity": "sha512-6x6dK6zJdpTzF4sQeNYxwtvBzf6Eg4GtlesS94HOvTudUeyK2WXAaIfmDgsyslYrRBeFIlsi54AYsFGUuhmvrQ==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0",
+        "object-inspect": "^1.13.4",
+        "side-channel-list": "^1.0.1",
+        "side-channel-map": "^1.0.1",
+        "side-channel-weakmap": "^1.0.2"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/side-channel-list": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.1.tgz",
+      "integrity": "sha512-mjn/0bi/oUURjc5Xl7IaWi/OJJJumuoJFQJfDDyO46+hBWsfaVM65TBHq2eoZBhzl9EchxOijpkbRC8SVBQU0w==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0",
+        "object-inspect": "^1.13.4"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/side-channel-map": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz",
+      "integrity": "sha512-VCjCNfgMsby3tTdo02nbjtM/ewra6jPHmpThenkTYh8pG9ucZ/1P8So4u4FGBek/BjpOVsDCMoLA/iuBKIFXRA==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bound": "^1.0.2",
+        "es-errors": "^1.3.0",
+        "get-intrinsic": "^1.2.5",
+        "object-inspect": "^1.13.3"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/side-channel-weakmap": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/side-channel-weakmap/-/side-channel-weakmap-1.0.2.tgz",
+      "integrity": "sha512-WPS/HvHQTYnHisLo9McqBHOJk2FkHO/tlpvldyrnem4aeQp4hai3gythswg6p01oSoTl58rcpiFAjF2br2Ak2A==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bound": "^1.0.2",
+        "es-errors": "^1.3.0",
+        "get-intrinsic": "^1.2.5",
+        "object-inspect": "^1.13.3",
+        "side-channel-map": "^1.0.1"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/socket.io": {
+      "version": "4.8.4",
+      "resolved": "https://registry.npmjs.org/socket.io/-/socket.io-4.8.4.tgz",
+      "integrity": "sha512-9ZV9zg8vN8hO3Y25DhR7nUkJ1VDnBhq5O/JrXhFT9s6+F0gqytSASTHVfCFc2mJXaTfARroErplXlzFWwETZqQ==",
+      "license": "MIT",
+      "dependencies": {
+        "accepts": "~1.3.4",
+        "cors": "~2.8.5",
+        "debug": "~4.4.1",
+        "engine.io": "~6.6.0",
+        "socket.io-adapter": "~2.5.2",
+        "socket.io-parser": "~4.2.4"
+      },
+      "engines": {
+        "node": ">=10.2.0"
+      }
+    },
+    "node_modules/socket.io-adapter": {
+      "version": "2.5.9",
+      "resolved": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.9.tgz",
+      "integrity": "sha512-SEuWaysGaqPiGApa6nvwVI5u/7k0U6em6XF4A4RbR8GY1kZUbNDAzw6v9HK/cZ0UQFcdayjLjBYxKjaB1/yPQw==",
+      "license": "MIT",
+      "dependencies": {
+        "debug": "~4.4.1",
+        "ws": "^8.23.0"
+      }
+    },
+    "node_modules/socket.io-adapter/node_modules/debug": {
+      "version": "4.4.3",
+      "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+      "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
+      "license": "MIT",
+      "dependencies": {
+        "ms": "^2.1.3"
+      },
+      "engines": {
+        "node": ">=6.0"
+      },
+      "peerDependenciesMeta": {
+        "supports-color": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/socket.io-adapter/node_modules/ms": {
+      "version": "2.1.3",
+      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "license": "MIT"
+    },
+    "node_modules/socket.io-parser": {
+      "version": "4.2.8",
+      "resolved": "https://registry.npmjs.org/socket.io-parser/-/socket.io-parser-4.2.8.tgz",
+      "integrity": "sha512-MaEK2iu9n/P98lbHyfUbP5nOHpHjH263/awehFrMBuWGFtyc9p+UkdNDZ0/lk+YAJQQC10832Kn3KG2DXyGvwg==",
+      "license": "MIT",
+      "dependencies": {
+        "@socket.io/component-emitter": "~3.1.0",
+        "debug": "~4.4.1"
+      },
+      "engines": {
+        "node": ">=10.0.0"
+      }
+    },
+    "node_modules/socket.io-parser/node_modules/debug": {
+      "version": "4.4.3",
+      "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+      "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
+      "license": "MIT",
+      "dependencies": {
+        "ms": "^2.1.3"
+      },
+      "engines": {
+        "node": ">=6.0"
+      },
+      "peerDependenciesMeta": {
+        "supports-color": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/socket.io-parser/node_modules/ms": {
+      "version": "2.1.3",
+      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "license": "MIT"
+    },
+    "node_modules/socket.io/node_modules/debug": {
+      "version": "4.4.3",
+      "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+      "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
+      "license": "MIT",
+      "dependencies": {
+        "ms": "^2.1.3"
+      },
+      "engines": {
+        "node": ">=6.0"
+      },
+      "peerDependenciesMeta": {
+        "supports-color": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/socket.io/node_modules/ms": {
+      "version": "2.1.3",
+      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "license": "MIT"
+    },
+    "node_modules/statuses": {
+      "version": "2.0.2",
+      "resolved": "https://registry.npmjs.org/statuses/-/statuses-2.0.2.tgz",
+      "integrity": "sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/toidentifier": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/toidentifier/-/toidentifier-1.0.1.tgz",
+      "integrity": "sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.6"
+      }
+    },
+    "node_modules/type-is": {
+      "version": "1.6.18",
+      "resolved": "https://registry.npmjs.org/type-is/-/type-is-1.6.18.tgz",
+      "integrity": "sha512-TkRKr9sUTxEH8MdfuCSP7VizJyzRNMjj2J2do2Jr3Kym598JVdEksuzPQCnlFPW4ky9Q+iA+ma9BGm06XQBy8g==",
+      "license": "MIT",
+      "dependencies": {
+        "media-typer": "0.3.0",
+        "mime-types": "~2.1.24"
+      },
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/undici-types": {
+      "version": "8.9.0",
+      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz",
+      "integrity": "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==",
+      "license": "MIT"
+    },
+    "node_modules/unpipe": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/unpipe/-/unpipe-1.0.0.tgz",
+      "integrity": "sha512-pjy2bYhSsufwWlKwPc+l3cN7+wuJlK6uz0YdJEOlQDbl6jo/YlPi4mb8agUkVC8BF7V8NuzeyPNqRksA3hztKQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/utils-merge": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/utils-merge/-/utils-merge-1.0.1.tgz",
+      "integrity": "sha512-pMZTvIkT1d+TFGvDOqodOclx0QWkkgi6Tdoa8gC8ffGAAqz9pzPTZWAybbsHHoED/ztMtkv/VoYTYyShUn81hA==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4.0"
+      }
+    },
+    "node_modules/vary": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/vary/-/vary-1.1.2.tgz",
+      "integrity": "sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/ws": {
+      "version": "8.23.4",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.4.tgz",
+      "integrity": "sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=10.0.0"
+      },
+      "peerDependencies": {
+        "bufferutil": "^4.0.1",
+        "utf-8-validate": ">=5.0.2"
+      },
+      "peerDependenciesMeta": {
+        "bufferutil": {
+          "optional": true
+        },
+        "utf-8-validate": {
+          "optional": true
+        }
+      }
+    }
+  }
+}
+
+{
+  "name": "gift-draw",
+  "version": "1.0.0",
+  "description": "Real-time, turn-based gift draw for a holiday party",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
+
+# Gift Draw
+
+A real-time, turn-based gift draw. Participants open one link, see the draw order and every gift with its photo, and take turns picking while a 5-minute clock (kept by the server) counts down for everyone. The organizer runs everything from a passcode-protected page.
+
+## Stack
+
+- **Node.js + Express** serves the pages, gift photos and a few organizer routes.
+- **Socket.IO** pushes every change to every open browser at once, usually in well under a second.
+- **A JSON file on disk** (`state.json`, plus a `photos/` folder) holds all data. With about 20 people and 20 gifts there is no need for a separate database, and keeping all state in one process is what makes claims atomic.
+- **Plain HTML, CSS and JavaScript** on the front end, with no build step.
+
+Dependencies: `express` and `socket.io`. Requires Node 18 or newer.
+
+### Why this design meets the constraints
+
+- **Atomic claims.** Node runs one event at a time. A claim is checked and applied in a single synchronous step: the draw must be running, the claim must name the current turn's ID, the deadline must not have passed, the serial must match the person on the clock, and the gift must be unclaimed. Only after all of that does it record the claim, advance the turn and save. A second claim for the same gift or the same turn arrives after the first has finished and is rejected. In testing, 8 simultaneous claims produced exactly 1 success.
+- **Server clock.** The server stores each turn's deadline in its own clock and checks it every 200 ms. Timeouts happen on the server even if nobody has the page open. Browsers estimate how far their clock is from the server's (from several round trips, re-checked every 30 seconds) and only use that to *display* the countdown. A browser with a wrong clock still shows the right time.
+- **No participant login.** Each person proves who they are with the serial number on their own $2 bill. The page remembers it on that phone. Serials are hidden on the public page by default, so the draw order shows names only.
+- **Organizer passcode.** It's set as an environment variable on the server and checked on every organizer action.
+
+## Files
+
+```
+server.js            server: state, rules, timer, Socket.IO, REST routes
+package.json
+public/index.html    event page for everyone (add ?display=1 for a big screen)
+public/app.js
+public/admin.html    organizer page (/admin)
+public/admin.js
+public/common.js     clock sync and shared helpers
+public/style.css
+```
+
+## Data schema (`DATA_DIR/state.json`)
+
+```jsonc
+{
+  "version": 1,
+  "settings": {
+    "title": "Arcasa Christmas Gift Draw",
+    "startAt": "2026-12-23T23:00:00.000Z",  // scheduled start (UTC), or null
+    "autoStart": false,                     // start automatically at startAt
+    "turnSeconds": 300,
+    "showSerials": false,                   // show serials on the public page
+    "requireSerial": true                   // must enter own bill's serial to pick
+  },
+  "participants": [ { "id": "p_…", "serial": "F25296744A", "name": "Jordan Lee", "position": 1 } ],
+  "gifts":        [ { "id": "g_…", "name": "Coffee sampler", "description": "…", "photo": "/photos/g_…-1766….jpg", "order": 1 } ],
+  "draw": {
+    "status": "idle | running | paused | finished",
+    "current": { "participantId": "p_…", "turnId": "…", "startedAt": 0, "deadline": 0, "remainingMs": null },
+    "queue":   ["p_…"],                                   // turns given back; they go before the normal order
+    "claims":  { "g_…": { "participantId": "p_…", "at": 0, "by": "self | organizer" } },
+    "skipped": { "p_…": { "at": 0, "reason": "timeout | organizer | released" } },
+    "log":     [ { "at": 0, "type": "turn | claim | skip | system", "text": "…" } ],
+    "startedAt": 0, "finishedAt": 0
+  },
+  "savedAt": 0
+}
+```
+
+Times are milliseconds since 1970 (server clock). Each person's status is worked out from these fields instead of being stored: **picked** if they own a claim, **on the clock** if they're `current`, **turn given back** if they're in `queue`, **skipped** if they're in `skipped`, and **waiting** otherwise. The next turn goes to the first person in `queue`, then to the lowest draw position still waiting.
+
+The file is written atomically (to a temporary file, then renamed) after every change. If the server restarts during a turn, the draw comes back **paused** with that turn's remaining time, and the organizer clicks Resume.
+
+## Run it on your computer
+
+```bash
+npm install
+ADMIN_PASSCODE=pick-a-passcode npm start
+# Windows PowerShell:  $env:ADMIN_PASSCODE="pick-a-passcode"; npm start
+```
+
+Open http://localhost:3000 for the event page and http://localhost:3000/admin for the organizer page.
+
+Environment variables:
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `ADMIN_PASSCODE` | Organizer passcode (required) | none: organizer login is refused |
+| `DATA_DIR` | Where `state.json` and `photos/` are kept | `./data` |
+| `PORT` | Port to listen on | `3000` (hosts set this for you) |
+
+## Deploy
+
+The server must keep running for the whole event, and its data folder must survive restarts. Pick a host that gives you both.
+
+### Recommended: Railway (about $5 for the month)
+
+1. Put this folder in a GitHub repository. Add a `.gitignore` containing `node_modules` and `data`.
+2. In Railway, choose **New Project → Deploy from GitHub repo** and pick the repository. Railway detects Node and runs `npm start`.
+3. Open the service's **Variables** and add `ADMIN_PASSCODE` (your passcode) and `DATA_DIR` = `/data`.
+4. Add a **Volume** to the service (right-click the service on the canvas, or use the command palette) with mount path `/data`.
+5. Under **Settings → Networking**, click **Generate Domain**. That address is your event link, and `/admin` on it is the organizer page.
+
+Railway's Hobby plan is $5 a month and includes a volume. Cancel it after the event if you don't need it again. Railway's Free plan puts idle services to sleep, so don't rely on it for the live event.
+
+### Alternative: Render
+
+1. Push to GitHub, then in Render choose **New → Web Service** and pick the repository.
+2. Build command: `npm install`. Start command: `npm start`. Instance type: **Starter** (paid; this plan doesn't sleep).
+3. Add environment variables `ADMIN_PASSCODE` and `DATA_DIR` = `/data`.
+4. Under **Disks**, add a disk mounted at `/data` (1 GB is plenty).
+
+**Render's Free plan:** the app works on it, but free services sleep after 15 minutes without traffic, take about a minute to wake, and lose every file (your setup and photos) whenever they sleep or restart. If you use it anyway, finish setup on the day, keep the organizer page open from setup through the end of the draw, and download a backup after setup so you can restore it if needed.
+
+### Any other host
+
+Any host that runs a long-lived Node process with WebSockets and a persistent folder will work: a small VPS, Fly.io with a volume, and so on. Run `npm install` and `npm start` there, and set the three environment variables.
+
+## Organizer guide
+
+### The day before
+
+1. Open `https://your-app/admin` and sign in with your passcode.
+2. **Settings & backup:** set the event title and the scheduled start time. The turn length defaults to 300 seconds (5 minutes). Leave "must enter their bill's serial to pick" on. Turn on "start automatically" only if you won't be there to click Start.
+3. **Participants:** paste the draw order, one person per line, and click **Replace list**. Use `position, serial, name`, or `serial, name` in drawn order. You can paste straight from Google Sheets or Excel. Check the table afterwards and fix any name by editing it in place.
+4. **Gifts:** add each gift with a name, a short description and a photo. Photos are shrunk in your browser before upload, so phone photos are fine. Use the arrows to set the display order.
+5. Open the event link on your phone and enter one serial to check that it recognizes you. Then tap **Not you?** to clear it.
+6. **Settings & backup → Download backup.** Keep the file.
+
+### Before the start
+
+- Share the event link (**Live control → Copy link**). Ask everyone to open it and enter the serial number from their $2 bill. Until the draw starts, the page counts down to the scheduled start.
+- For a TV or projector, open **Big-screen view** (the event link with `?display=1`). It hides the serial-entry box and makes the clock larger.
+
+### Running the draw
+
+- Click **Start draw**. Pick #1 goes on the clock with a 5-minute countdown that everyone sees.
+- The person on the clock sees "It's your turn!", taps a gift and confirms. The gift greys out with "Claimed by …" on every screen, and the next person goes on the clock.
+- If the clock runs out, that person is skipped. The draw order and activity feed show it, and the next person goes on the clock. A skipped person does not get another turn unless you give it back.
+- The draw ends when every gift is claimed or everyone has had a turn.
+
+### Organizer controls (Live control tab)
+
+| Control | What it does |
+|---|---|
+| Start draw / Pause / Resume | Pausing freezes the clock for everyone. Resume continues from the same second. |
+| Skip turn | Skips the person on the clock now. |
+| +1 min / Restart clock | Adds a minute, or resets the clock to the full turn length, for the person on the clock. |
+| Claim for them | Picks a gift for the person on the clock, for example someone without a phone who tells you their choice. |
+| Give turn back | Overrides a timeout. The skipped person picks right after the current turn. ("Move to next" does the same for someone still waiting.) |
+| Start turn now | Hands the clock to that person immediately. Whoever was on the clock keeps their turn and goes next. |
+| Assign | Gives a specific unclaimed gift to a specific person, for corrections. |
+| Put back | Returns a claimed gift to the pool. Its former owner is marked skipped, so use "Give turn back" if they should pick again. |
+| Reset draw | Clears every pick and skip. Participants and gifts stay. |
+
+### Afterwards
+
+- Everyone's page shows the final results: each gift with its owner.
+- **Settings & backup → Download results (CSV)** gives you a spreadsheet of who got what, and **Download backup** keeps a full copy.
+
+### If something goes wrong
+
+- **Someone typed the wrong serial or changed phones:** they tap **Not you?** and enter their serial again.
+- **Someone can't get on the page:** use **Claim for them** while they're on the clock.
+- **The server restarted:** the draw comes back paused with the same person on the clock and their remaining time. Click Resume.
+- **You moved to a new server:** use **Restore from backup** on the new server's organizer page.
+
+// Gift Draw server: Express (static files + a few REST routes) and Socket.IO (real-time state).
+// All draw state lives in this one process and is saved to DATA_DIR/state.json after every change.
+// Node runs one event handler at a time, so each claim is checked and applied in a single
+// synchronous step: two people can never claim the same gift or the same turn.
+
+const path = require('path');
+const fs = require('fs');
+const crypto = require('crypto');
+const http = require('http');
+const express = require('express');
+const { Server } = require('socket.io');
+
+const PORT = Number(process.env.PORT) || 3000;
+const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
+const PHOTO_DIR = path.join(DATA_DIR, 'photos');
+const STATE_FILE = path.join(DATA_DIR, 'state.json');
+const ADMIN_PASSCODE = process.env.ADMIN_PASSCODE || '';
+
+if (!ADMIN_PASSCODE) {
+  console.warn('WARNING: ADMIN_PASSCODE is not set. The organizer page will refuse every login until you set it.');
+}
+fs.mkdirSync(PHOTO_DIR, { recursive: true });
+
+// ---------- State ----------
+
+function newId(prefix) {
+  return prefix + '_' + crypto.randomBytes(6).toString('hex');
+}
+
+function emptyDraw() {
+  return {
+    status: 'idle',        // idle | running | paused | finished
+    current: null,         // { participantId, turnId, startedAt, deadline, remainingMs }
+    queue: [],             // participant ids given their turn back; they go before the normal order
+    claims: {},            // giftId -> { participantId, at, by: 'self' | 'organizer' }
+    skipped: {},           // participantId -> { at, reason }
+    log: [],               // { at, type, text }
+    startedAt: null,
+    finishedAt: null,
+  };
+}
+
+function defaultState() {
+  return {
+    version: 1,
+    settings: {
+      title: 'Arcasa Christmas Gift Draw',
+      startAt: null,         // ISO string
+      autoStart: false,
+      turnSeconds: 300,
+      showSerials: false,    // show full serials on the public page
+      requireSerial: true,   // participant must enter their bill's serial to pick
+    },
+    participants: [],        // { id, serial, name, position }
+    gifts: [],               // { id, name, description, photo, order }
+    draw: emptyDraw(),
+    savedAt: null,
+  };
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
+    const s = Object.assign(defaultState(), raw);
+    s.settings = Object.assign(defaultState().settings, raw.settings || {});
+    s.draw = Object.assign(emptyDraw(), raw.draw || {});
+    // A restart in the middle of a turn: pause, keeping the time that was left when we last saved.
+    if (s.draw.status === 'running' && s.draw.current) {
+      const left = Math.max(0, s.draw.current.deadline - (s.savedAt || Date.now()));
+      s.draw.status = 'paused';
+      s.draw.current.remainingMs = Math.min(left, s.settings.turnSeconds * 1000);
+      s.draw.current.deadline = null;
+      s.draw.log.push({ at: Date.now(), type: 'system', text: 'Server restarted. The draw is paused; the organizer can resume it.' });
+    }
+    console.log(`Loaded state from ${STATE_FILE}`);
+    return s;
+  } catch (e) {
+    if (e.code !== 'ENOENT') console.error('Could not read state file, starting fresh:', e.message);
+    return defaultState();
+  }
+}
+
+function saveState() {
+  state.savedAt = Date.now();
+  const tmp = STATE_FILE + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(state));
+  fs.renameSync(tmp, STATE_FILE);
+}
+
+// ---------- Helpers ----------
+
+const normSerial = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9*★]/g, '');
+const byPosition = (a, b) => a.position - b.position;
+const participant = (id) => state.participants.find((p) => p.id === id);
+const gift = (id) => state.gifts.find((g) => g.id === id);
+const giftOf = (pid) => Object.keys(state.draw.claims).find((gid) => state.draw.claims[gid].participantId === pid) || null;
+const unclaimedGifts = () => state.gifts.filter((g) => !state.draw.claims[g.id]);
+const turnMs = () => Math.max(10, Number(state.settings.turnSeconds) || 300) * 1000;
+
+function log(type, text) {
+  state.draw.log.push({ at: Date.now(), type, text });
+  if (state.draw.log.length > 500) state.draw.log.splice(0, state.draw.log.length - 500);
+}
+
+function participantStatus(p) {
+  const d = state.draw;
+  if (giftOf(p.id)) return 'picked';
+  if (d.current && d.current.participantId === p.id) return 'on_clock';
+  if (d.queue.includes(p.id)) return 'queued';
+  if (d.skipped[p.id]) return 'skipped';
+  return 'waiting';
+}
+
+// The next person: anyone given their turn back first, then the lowest draw position still waiting.
+function nextParticipantId() {
+  const d = state.draw;
+  while (d.queue.length) {
+    const pid = d.queue.shift();
+    if (participant(pid) && !giftOf(pid)) return pid;
+  }
+  const next = [...state.participants].sort(byPosition).find((p) => participantStatus(p) === 'waiting');
+  return next ? next.id : null;
+}
+
+function upcoming(n) {
+  const d = state.draw;
+  const ids = d.queue.filter((pid) => participant(pid) && !giftOf(pid));
+  for (const p of [...state.participants].sort(byPosition)) {
+    if (ids.length >= n) break;
+    if (participantStatus(p) === 'waiting') ids.push(p.id);
+  }
+  return ids.slice(0, n);
+}
+
+function beginTurn(pid, { paused = false } = {}) {
+  const d = state.draw;
+  const now = Date.now();
+  d.queue = d.queue.filter((id) => id !== pid);
+  delete d.skipped[pid];
+  d.current = {
+    participantId: pid,
+    turnId: crypto.randomBytes(8).toString('hex'),
+    startedAt: now,
+    deadline: paused ? null : now + turnMs(),
+    remainingMs: paused ? turnMs() : null,
+  };
+  log('turn', `${participant(pid).name} is on the clock.`);
+}
+
+function finishDraw(reason) {
+  const d = state.draw;
+  d.current = null;
+  d.status = 'finished';
+  d.finishedAt = Date.now();
+  log('system', reason);
+}
+
+// Move to the next turn. Keeps the draw paused if it was paused.
+function advance() {
+  const d = state.draw;
+  const wasPaused = d.status === 'paused';
+  d.current = null;
+  if (unclaimedGifts().length === 0) return finishDraw('All gifts have been claimed. The draw is complete.');
+  const pid = nextParticipantId();
+  if (!pid) return finishDraw('Everyone has had their turn. The draw is complete.');
+  beginTurn(pid, { paused: wasPaused });
+}
+
+function claimGift(giftId, pid, by) {
+  state.draw.claims[giftId] = { participantId: pid, at: Date.now(), by };
+  const who = participant(pid).name;
+  const what = gift(giftId).name;
+  log('claim', by === 'organizer' ? `${who} was given "${what}" by the organizer.` : `${who} picked "${what}".`);
+}
+
+// ---------- Views sent to clients ----------
+
+function publicView() {
+  const d = state.draw;
+  const s = state.settings;
+  return {
+    serverNow: Date.now(),
+    settings: { title: s.title, startAt: s.startAt, turnSeconds: s.turnSeconds, showSerials: s.showSerials, requireSerial: s.requireSerial },
+    status: d.status,
+    current: d.current && {
+      participantId: d.current.participantId,
+      turnId: d.current.turnId,
+      startedAt: d.current.startedAt,
+      deadline: d.current.deadline,
+      remainingMs: d.current.remainingMs,
+    },
+    upNext: upcoming(3),
+    participants: [...state.participants].sort(byPosition).map((p) => ({
+      id: p.id,
+      name: p.name,
+      position: p.position,
+      serial: s.showSerials ? p.serial : null,
+      status: participantStatus(p),
+      giftId: giftOf(p.id),
+      skipReason: d.skipped[p.id] ? d.skipped[p.id].reason : null,
+    })),
+    gifts: [...state.gifts].sort((a, b) => a.order - b.order).map((g) => ({
+      id: g.id,
+      name: g.name,
+      description: g.description,
+      photo: g.photo,
+      claimedBy: d.claims[g.id] ? d.claims[g.id].participantId : null,
+      claimedAt: d.claims[g.id] ? d.claims[g.id].at : null,
+    })),
+    log: d.log.slice(-60),
+  };
+}
+
+function adminView() {
+  const v = publicView();
+  v.settings = { ...state.settings };
+  const serials = Object.fromEntries(state.participants.map((p) => [p.id, p.serial]));
+  v.participants.forEach((p) => { p.serial = serials[p.id]; });
+  v.queue = [...state.draw.queue];
+  return v;
+}
+
+// ---------- HTTP ----------
+
+const app = express();
+app.disable('x-powered-by');
+app.use(express.json({ limit: '25mb' }));
+app.use('/photos', express.static(PHOTO_DIR, { maxAge: '1h' }));
+app.use(express.static(path.join(__dirname, 'public')));
+app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
+app.get('/healthz', (req, res) => res.json({ ok: true, now: Date.now() }));
+
+function passcodeOk(given) {
+  if (!ADMIN_PASSCODE || typeof given !== 'string') return false;
+  const a = crypto.createHash('sha256').update(given).digest();
+  const b = crypto.createHash('sha256').update(ADMIN_PASSCODE).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+function requireAdmin(req, res, next) {
+  if (passcodeOk(req.get('x-admin-passcode'))) return next();
+  res.status(401).json({ ok: false, error: 'Wrong organizer passcode.' });
+}
+
+app.post('/api/admin/login', (req, res) => {
+  if (passcodeOk(req.body && req.body.passcode)) return res.json({ ok: true });
+  res.status(401).json({ ok: false, error: 'Wrong organizer passcode.' });
+});
+
+const IMAGE_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
+
+function writePhoto(giftId, dataUrl) {
+  const m = /^data:(image\/[a-z]+);base64,(.+)$/.exec(dataUrl || '');
+  if (!m || !IMAGE_TYPES[m[1]]) throw new Error('Unsupported image. Use JPEG, PNG, WebP or GIF.');
+  const name = `${giftId}-${Date.now()}.${IMAGE_TYPES[m[1]]}`;
+  fs.writeFileSync(path.join(PHOTO_DIR, name), Buffer.from(m[2], 'base64'));
+  return '/photos/' + name;
+}
+
+function removePhoto(url) {
+  if (!url || !url.startsWith('/photos/')) return;
+  const file = path.join(PHOTO_DIR, path.basename(url));
+  fs.rm(file, { force: true }, () => {});
+}
+
+app.post('/api/admin/gifts/:id/photo', requireAdmin, (req, res) => {
+  const g = gift(req.params.id);
+  if (!g) return res.status(404).json({ ok: false, error: 'Gift not found.' });
+  try {
+    const url = writePhoto(g.id, req.body && req.body.dataUrl);
+    removePhoto(g.photo);
+    g.photo = url;
+    commit();
+    res.json({ ok: true, photo: url });
+  } catch (e) {
+    res.status(400).json({ ok: false, error: e.message });
+  }
+});
+
+// Full backup, photos included, so a restore on a fresh server brings everything back.
+app.get('/api/admin/backup', requireAdmin, (req, res) => {
+  const backup = JSON.parse(JSON.stringify(state));
+  backup.photoData = {};
+  for (const g of backup.gifts) {
+    if (!g.photo) continue;
+    try {
+      const file = path.join(PHOTO_DIR, path.basename(g.photo));
+      const ext = path.extname(file).slice(1);
+      const mime = Object.keys(IMAGE_TYPES).find((k) => IMAGE_TYPES[k] === ext) || 'image/jpeg';
+      backup.photoData[g.id] = `data:${mime};base64,` + fs.readFileSync(file).toString('base64');
+    } catch { /* photo missing on disk: skip */ }
+  }
+  res.setHeader('Content-Disposition', `attachment; filename="gift-draw-backup-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json"`);
+  res.json(backup);
+});
+
+app.post('/api/admin/restore', requireAdmin, (req, res) => {
+  const b = req.body;
+  if (!b || !Array.isArray(b.participants) || !Array.isArray(b.gifts) || !b.draw) {
+    return res.status(400).json({ ok: false, error: 'That file is not a gift-draw backup.' });
+  }
+  const photoData = b.photoData || {};
+  delete b.photoData;
+  const restored = Object.assign(defaultState(), b);
+  restored.settings = Object.assign(defaultState().settings, b.settings || {});
+  restored.draw = Object.assign(emptyDraw(), b.draw);
+  for (const g of restored.gifts) {
+    if (photoData[g.id]) {
+      try { g.photo = writePhoto(g.id, photoData[g.id]); } catch { g.photo = null; }
+    }
+  }
+  if (restored.draw.status === 'running' && restored.draw.current) {
+    restored.draw.status = 'paused';
+    restored.draw.current.remainingMs = turnMs();
+    restored.draw.current.deadline = null;
+  }
+  state = restored;
+  log('system', 'Restored from a backup. The draw is paused if it was running.');
+  commit();
+  res.json({ ok: true });
+});
+
+app.get('/api/admin/results.csv', requireAdmin, (req, res) => {
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = [['Draw position', 'Name', 'Serial', 'Gift', 'Claimed at', 'How', 'Status'].map(q).join(',')];
+  for (const p of [...state.participants].sort(byPosition)) {
+    const gid = giftOf(p.id);
+    const c = gid ? state.draw.claims[gid] : null;
+    rows.push([p.position, p.name, p.serial, gid ? gift(gid).name : '', c ? new Date(c.at).toISOString() : '',
+      c ? c.by : '', participantStatus(p)].map(q).join(','));
+  }
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="gift-draw-results.csv"');
+  res.send(rows.join('\n'));
+});
+
+// ---------- Socket.IO ----------
+
+const server = http.createServer(app);
+const io = new Server(server, { maxHttpBufferSize: 1e6 });
+
+function broadcast() {
+  io.to('public').emit('state', publicView());
+  io.to('admin').emit('adminState', adminView());
+}
+
+function commit() {
+  saveState();
+  broadcast();
+}
+
+// Admin actions. Each returns nothing on success or throws an Error with a message for the organizer.
+const adminActions = {
+  saveSettings(input) {
+    const s = state.settings;
+    if (typeof input.title === 'string') s.title = input.title.trim().slice(0, 120) || s.title;
+    if ('startAt' in input) s.startAt = input.startAt ? new Date(input.startAt).toISOString() : null;
+    if ('autoStart' in input) s.autoStart = !!input.autoStart;
+    if ('showSerials' in input) s.showSerials = !!input.showSerials;
+    if ('requireSerial' in input) s.requireSerial = !!input.requireSerial;
+    if ('turnSeconds' in input) {
+      const t = Math.round(Number(input.turnSeconds));
+      if (!(t >= 10 && t <= 3600)) throw new Error('Turn length must be between 10 and 3600 seconds.');
+      s.turnSeconds = t;
+    }
+  },
+
+  importParticipants({ text, mode }) {
+    requireIdle('import participants');
+    const lines = String(text || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const rows = [];
+    for (const line of lines) {
+      const parts = line.split(/\t|,|;/).map((x) => x.trim()).filter((x) => x !== '');
+      if (!parts.length) continue;
+      if (/^(position|pos|#|serial)$/i.test(parts[0])) continue; // header row
+      let position = null;
+      if (/^\d+$/.test(parts[0]) && parts.length >= 2) position = Number(parts.shift());
+      const serial = normSerial(parts.shift());
+      const name = parts.join(', ').trim();
+      if (!serial) throw new Error(`No serial number on this line: "${line}"`);
+      rows.push({ position, serial, name });
+    }
+    if (!rows.length) throw new Error('Nothing to import.');
+    const base = mode === 'append' ? [...state.participants] : [];
+    let nextPos = base.reduce((m, p) => Math.max(m, p.position), 0) + 1;
+    for (const r of rows) {
+      base.push({ id: newId('p'), serial: r.serial, name: r.name || r.serial, position: r.position ?? nextPos });
+      nextPos = Math.max(nextPos, (r.position ?? nextPos)) + 1;
+    }
+    validateParticipants(base);
+    if (mode !== 'append') state.draw = emptyDraw();
+    state.participants = base;
+  },
+
+  upsertParticipant(input) {
+    const serial = normSerial(input.serial);
+    const name = String(input.name || '').trim().slice(0, 80);
+    const position = Number(input.position);
+    if (!serial) throw new Error('Serial number is required.');
+    const list = state.participants.map((p) => ({ ...p }));
+    let p = input.id ? list.find((x) => x.id === input.id) : null;
+    if (input.id && !p) throw new Error('Participant not found.');
+    if (!p) {
+      requireIdle('add participants');
+      p = { id: newId('p') };
+      list.push(p);
+    } else if (state.draw.status !== 'idle' && (p.serial !== serial || p.position !== position)) {
+      throw new Error('During the draw you can only change names. Reset the draw to change serials or positions.');
+    }
+    Object.assign(p, { serial, name: name || serial, position });
+    validateParticipants(list);
+    state.participants = list;
+  },
+
+  deleteParticipant({ id }) {
+    requireIdle('remove participants');
+    state.participants = state.participants.filter((p) => p.id !== id);
+  },
+
+  upsertGift(input) {
+    const name = String(input.name || '').trim().slice(0, 100);
+    const description = String(input.description || '').trim().slice(0, 600);
+    if (!name) throw new Error('Gift name is required.');
+    if (input.id) {
+      const g = gift(input.id);
+      if (!g) throw new Error('Gift not found.');
+      Object.assign(g, { name, description });
+    } else {
+      requireIdle('add gifts');
+      const order = state.gifts.reduce((m, g) => Math.max(m, g.order), 0) + 1;
+      state.gifts.push({ id: newId('g'), name, description, photo: null, order });
+    }
+  },
+
+  deleteGift({ id }) {
+    requireIdle('remove gifts');
+    const g = gift(id);
+    if (g) removePhoto(g.photo);
+    state.gifts = state.gifts.filter((x) => x.id !== id);
+  },
+
+  moveGift({ id, dir }) {
+    const list = [...state.gifts].sort((a, b) => a.order - b.order);
+    const i = list.findIndex((g) => g.id === id);
+    const j = i + (dir < 0 ? -1 : 1);
+    if (i < 0 || j < 0 || j >= list.length) return;
+    [list[i].order, list[j].order] = [list[j].order, list[i].order];
+  },
+
+  start() {
+    const d = state.draw;
+    if (d.status === 'paused') return adminActions.resume();
+    if (d.status === 'running') throw new Error('The draw is already running.');
+    if (d.status === 'finished') throw new Error('The draw is finished. Reset it to run it again.');
+    if (!state.participants.length) throw new Error('Add participants first.');
+    if (!state.gifts.length) throw new Error('Add gifts first.');
+    state.draw = emptyDraw();
+    state.draw.status = 'running';
+    state.draw.startedAt = Date.now();
+    log('system', 'The draw has started.');
+    advance();
+  },
+
+  pause() {
+    const d = state.draw;
+    if (d.status !== 'running') throw new Error('The draw is not running.');
+    d.status = 'paused';
+    if (d.current) {
+      d.current.remainingMs = Math.max(0, d.current.deadline - Date.now());
+      d.current.deadline = null;
+    }
+    log('system', 'The organizer paused the draw.');
+  },
+
+  resume() {
+    const d = state.draw;
+    if (d.status !== 'paused') throw new Error('The draw is not paused.');
+    d.status = 'running';
+    if (d.current) {
+      d.current.deadline = Date.now() + Math.max(1000, d.current.remainingMs || turnMs());
+      d.current.remainingMs = null;
+    } else {
+      advance();
+    }
+    log('system', 'The draw resumed.');
+  },
+
+  reset() {
+    state.draw = emptyDraw();
+    log('system', 'The organizer reset the draw. All picks were cleared.');
+  },
+
+  skip() {
+    const d = state.draw;
+    if (!d.current) throw new Error('Nobody is on the clock.');
+    const pid = d.current.participantId;
+    d.skipped[pid] = { at: Date.now(), reason: 'organizer' };
+    log('skip', `The organizer skipped ${participant(pid).name}.`);
+    advance();
+  },
+
+  addTime({ seconds }) {
+    const d = state.draw;
+    if (!d.current) throw new Error('Nobody is on the clock.');
+    const ms = Math.round(Number(seconds) || 60) * 1000;
+    if (d.status === 'paused') d.current.remainingMs = Math.max(1000, d.current.remainingMs + ms);
+    else d.current.deadline = Math.max(Date.now() + 1000, d.current.deadline + ms);
+    log('system', `The organizer ${ms >= 0 ? 'added' : 'removed'} ${Math.abs(ms / 1000)} seconds for ${participant(d.current.participantId).name}.`);
+  },
+
+  restartTimer() {
+    const d = state.draw;
+    if (!d.current) throw new Error('Nobody is on the clock.');
+    if (d.status === 'paused') d.current.remainingMs = turnMs();
+    else d.current.deadline = Date.now() + turnMs();
+    log('system', `The organizer restarted the clock for ${participant(d.current.participantId).name}.`);
+  },
+
+  // Pick a gift for whoever is on the clock (for someone without a phone, for example).
+  pickFor({ giftId }) {
+    const d = state.draw;
+    if (!d.current) throw new Error('Nobody is on the clock.');
+    if (!gift(giftId)) throw new Error('Gift not found.');
+    if (d.claims[giftId]) throw new Error('That gift is already claimed.');
+    claimGift(giftId, d.current.participantId, 'organizer');
+    advance();
+  },
+
+  // Give any unclaimed gift to any participant who has none (corrections).
+  assignGift({ giftId, participantId }) {
+    const d = state.draw;
+    if (d.status === 'idle') throw new Error('Start the draw first.');
+    if (!gift(giftId) || !participant(participantId)) throw new Error('Gift or participant not found.');
+    if (d.claims[giftId]) throw new Error('That gift is already claimed. Release it first.');
+    if (giftOf(participantId)) throw new Error('That person already has a gift. Release it first.');
+    claimGift(giftId, participantId, 'organizer');
+    d.queue = d.queue.filter((id) => id !== participantId);
+    delete d.skipped[participantId];
+    if (d.current && d.current.participantId === participantId) advance();
+    else if (d.status === 'finished' && unclaimedGifts().length === 0) d.finishedAt = Date.now();
+  },
+
+  // Put a claimed gift back in the pool. Its former owner is marked as skipped
+  // so they don't jump the line; give them their turn back if they should pick again.
+  releaseGift({ giftId }) {
+    const d = state.draw;
+    const c = d.claims[giftId];
+    if (!c) throw new Error('That gift is not claimed.');
+    delete d.claims[giftId];
+    d.skipped[c.participantId] = { at: Date.now(), reason: 'released' };
+    log('system', `The organizer put "${gift(giftId).name}" back. ${participant(c.participantId).name} can be given their turn back.`);
+  },
+
+  // Let someone pick after the current turn (a timeout override).
+  queueNext({ participantId }) {
+    const d = state.draw;
+    const p = participant(participantId);
+    if (!p) throw new Error('Participant not found.');
+    if (giftOf(participantId)) throw new Error(`${p.name} already has a gift.`);
+    if (d.current && d.current.participantId === participantId) throw new Error(`${p.name} is already on the clock.`);
+    if (d.status === 'idle') throw new Error('Start the draw first.');
+    d.queue = d.queue.filter((id) => id !== participantId);
+    d.queue.push(participantId);
+    log('system', `The organizer gave ${p.name} their turn back. They pick next.`);
+    if (d.status === 'finished') {
+      if (unclaimedGifts().length === 0) throw new Error('There are no gifts left to pick.');
+      d.status = 'running';
+      d.finishedAt = null;
+      advance();
+    }
+  },
+
+  dequeue({ participantId }) {
+    state.draw.queue = state.draw.queue.filter((id) => id !== participantId);
+  },
+
+  // Hand the clock to someone right now. The person who was on the clock keeps their turn and goes next.
+  startTurnFor({ participantId }) {
+    const d = state.draw;
+    const p = participant(participantId);
+    if (!p) throw new Error('Participant not found.');
+    if (d.status === 'idle') throw new Error('Start the draw first.');
+    if (giftOf(participantId)) throw new Error(`${p.name} already has a gift.`);
+    if (unclaimedGifts().length === 0) throw new Error('There are no gifts left to pick.');
+    if (d.current && d.current.participantId === participantId) throw new Error(`${p.name} is already on the clock.`);
+    if (d.current) d.queue.unshift(d.current.participantId);
+    if (d.status === 'finished') { d.status = 'running'; d.finishedAt = null; }
+    log('system', `The organizer handed the turn to ${p.name}.`);
+    beginTurn(participantId, { paused: d.status === 'paused' });
+  },
+};
+
+function requireIdle(what) {
+  if (state.draw.status !== 'idle') throw new Error(`You can only ${what} before the draw starts. Reset the draw first.`);
+}
+
+function validateParticipants(list) {
+  const serials = new Set();
+  const positions = new Set();
+  for (const p of list) {
+    if (!Number.isInteger(p.position) || p.position < 1) throw new Error(`Draw position for ${p.name || p.serial} must be a whole number of 1 or more.`);
+    if (serials.has(p.serial)) throw new Error(`Serial ${p.serial} is listed twice.`);
+    if (positions.has(p.position)) throw new Error(`Draw position ${p.position} is used twice.`);
+    serials.add(p.serial);
+    positions.add(p.position);
+  }
+}
+
+io.on('connection', (socket) => {
+  const isAdmin = passcodeOk(socket.handshake.auth && socket.handshake.auth.passcode);
+  socket.join('public');
+  if (isAdmin) socket.join('admin');
+  socket.emit('state', publicView());
+  if (isAdmin) socket.emit('adminState', adminView());
+
+  // Clock sync: the client measures the offset between its clock and the server's.
+  socket.on('time', (cb) => typeof cb === 'function' && cb(Date.now()));
+
+  // Simple per-connection limit on serial guesses.
+  const attempts = { count: 0, windowStart: Date.now() };
+  function tooManyAttempts() {
+    if (Date.now() - attempts.windowStart > 60_000) { attempts.count = 0; attempts.windowStart = Date.now(); }
+    attempts.count += 1;
+    return attempts.count > 8;
+  }
+
+  socket.on('identify', (data, cb) => {
+    if (typeof cb !== 'function') return;
+    if (tooManyAttempts()) return cb({ ok: false, error: 'Too many tries. Wait a minute and try again.' });
+    const serial = normSerial(data && data.serial);
+    const p = state.participants.find((x) => x.serial === serial);
+    if (!p) return cb({ ok: false, error: 'That serial number is not on the list. Check your bill.' });
+    attempts.count = Math.max(0, attempts.count - 1);
+    cb({ ok: true, participantId: p.id, name: p.name, position: p.position });
+  });
+
+  // The claim. Everything from the checks to the save runs synchronously, so it is atomic.
+  socket.on('claim', (data, cb) => {
+    const reply = typeof cb === 'function' ? cb : () => {};
+    const d = state.draw;
+    const { giftId, turnId } = data || {};
+    if (d.status !== 'running' || !d.current) return reply({ ok: false, error: d.status === 'paused' ? 'The draw is paused.' : 'Nobody is picking right now.' });
+    if (d.current.turnId !== turnId) return reply({ ok: false, error: 'This turn has ended.' });
+    if (Date.now() >= d.current.deadline) return reply({ ok: false, error: 'Time is up for this turn.' });
+    const p = participant(d.current.participantId);
+    if (state.settings.requireSerial) {
+      if (normSerial(data.serial) !== p.serial) {
+        if (tooManyAttempts()) return reply({ ok: false, error: 'Too many tries. Ask the organizer for help.' });
+        return reply({ ok: false, error: `Only ${p.name} can pick right now, using the serial number on their bill.` });
+      }
+    } else if (data.participantId !== p.id) {
+      return reply({ ok: false, error: `It's ${p.name}'s turn.` });
+    }
+    const g = gift(giftId);
+    if (!g) return reply({ ok: false, error: 'Gift not found.' });
+    if (d.claims[giftId]) return reply({ ok: false, error: 'Someone already claimed that gift.' });
+    claimGift(giftId, p.id, 'self');
+    advance();
+    commit();
+    reply({ ok: true, giftName: g.name });
+  });
+
+  // Organizer actions all go through here.
+  socket.on('admin', (msg, cb) => {
+    const reply = typeof cb === 'function' ? cb : () => {};
+    if (!isAdmin) return reply({ ok: false, error: 'Not signed in as organizer.' });
+    const fn = msg && adminActions[msg.action];
+    if (!fn) return reply({ ok: false, error: 'Unknown action.' });
+    const snapshot = JSON.stringify(state);
+    try {
+      fn(msg.data || {});
+      commit();
+      reply({ ok: true });
+    } catch (e) {
+      state = JSON.parse(snapshot); // roll back a half-applied action
+      reply({ ok: false, error: e.message });
+    }
+  });
+});
+
+// ---------- Server clock: timeouts and auto-start ----------
+
+setInterval(() => {
+  const d = state.draw;
+  const now = Date.now();
+  if (d.status === 'running' && d.current && d.current.deadline && now >= d.current.deadline) {
+    const pid = d.current.participantId;
+    d.skipped[pid] = { at: now, reason: 'timeout' };
+    log('skip', `${participant(pid).name} ran out of time and was skipped.`);
+    advance();
+    commit();
+  } else if (d.status === 'idle' && state.settings.autoStart && state.settings.startAt &&
+             now >= Date.parse(state.settings.startAt) && state.participants.length && state.gifts.length) {
+    try { adminActions.start(); commit(); } catch (e) { console.error('Auto-start failed:', e.message); }
+  }
+}, 200);
+
+server.listen(PORT, () => {
+  console.log(`Gift draw running on http://localhost:${PORT}  (organizer page: /admin, data in ${DATA_DIR})`);
+});
