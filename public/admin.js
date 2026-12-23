@@ -7,7 +7,7 @@ const ss = {
   clear: () => { try { sessionStorage.removeItem('giftDrawPass'); } catch { /* ignore */ } },
 };
 
-let passcode = ss.get();
+let passcode = ''; // the passcode is only sent once at sign-in; after that a cookie keeps you signed in
 let socket = null;
 let state = null;
 let dirtyPeople = false;
@@ -25,29 +25,27 @@ $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const code = $('passcode').value;
   if (await tryLogin(code)) {
-    passcode = code;
-    ss.set(code);
+    $('passcode').value = '';
     connect();
   } else {
     toast('Wrong passcode.', 'error');
   }
 });
 
-$('signOut').addEventListener('click', () => { ss.clear(); location.reload(); });
+$('signOut').addEventListener('click', async () => { ss.clear(); await fetch('/api/admin/logout', { method: 'POST' }); location.reload(); });
 
 function connect() {
   $('login').classList.add('hidden');
   $('app').classList.remove('hidden');
-  socket = io({ auth: { passcode }, transports: ['websocket', 'polling'] });
+  socket = io({ transports: ['websocket', 'polling'] });
   socket.on('connect', () => { $('conn').classList.add('on'); Clock.sync(socket); });
   socket.on('disconnect', () => $('conn').classList.remove('on'));
   socket.on('adminState', (s) => { state = s; render(); });
   setInterval(() => socket.connected && Clock.sync(socket, 3), 30000);
 }
 
-if (passcode) {
-  tryLogin(passcode).then((ok) => (ok ? connect() : ss.clear()));
-}
+ss.clear(); // older versions kept the passcode in this tab; no longer needed
+fetch('/api/admin/session').then((r) => r.json()).then((res) => { if (res.ok) connect(); }).catch(() => {});
 
 function act(action, data = {}) {
   return new Promise((resolve) => {
@@ -170,7 +168,7 @@ async function uploadPhoto(giftId, file) {
     const dataUrl = await resizeImage(file);
     const r = await fetch(`/api/admin/gifts/${encodeURIComponent(giftId)}/photo`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-admin-passcode': passcode },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ dataUrl }),
     });
     const res = await r.json();
@@ -250,7 +248,7 @@ $('settingsForm').addEventListener('submit', async (e) => {
 });
 
 async function download(path, fallbackName) {
-  const r = await fetch(path, { headers: { 'x-admin-passcode': passcode } });
+  const r = await fetch(path);
   if (!r.ok) return toast('Download failed.', 'error');
   const blob = await r.blob();
   const cd = r.headers.get('Content-Disposition') || '';
@@ -271,7 +269,7 @@ $('restoreFile').addEventListener('change', async (e) => {
   try {
     const body = await file.text();
     JSON.parse(body);
-    const r = await fetch('/api/admin/restore', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-passcode': passcode }, body });
+    const r = await fetch('/api/admin/restore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
     const res = await r.json();
     if (!res.ok) throw new Error(res.error);
     toast('Backup restored.', 'ok');

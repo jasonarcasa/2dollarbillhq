@@ -263,14 +263,48 @@ function passcodeOk(given) {
   return crypto.timingSafeEqual(a, b);
 }
 
+// Organizer sign-in sessions: after the passcode is accepted, the browser gets an HttpOnly cookie
+// so the organizer stays signed in across tabs without the page keeping the passcode.
+const SESSION_COOKIE = 'gd_admin';
+const SESSION_MS = 24 * 60 * 60 * 1000;
+const hashToken = (t) => crypto.createHash('sha256').update(String(t)).digest('hex');
+function cookieToken(cookieHeader) {
+  const m = new RegExp('(?:^|;\\s*)' + SESSION_COOKIE + '=([a-f0-9]{64})').exec(cookieHeader || '');
+  return m ? m[1] : null;
+}
+function sessionOk(cookieHeader) {
+  const t = cookieToken(cookieHeader);
+  if (!t) return false;
+  const sessions = state.adminSessions || {};
+  const exp = sessions[hashToken(t)];
+  return !!exp && exp > Date.now();
+}
+const isAdminRequest = (req) => passcodeOk(req.get('x-admin-passcode')) || sessionOk(req.get('cookie'));
+
 function requireAdmin(req, res, next) {
-  if (passcodeOk(req.get('x-admin-passcode'))) return next();
-  res.status(401).json({ ok: false, error: 'Wrong organizer passcode.' });
+  if (isAdminRequest(req)) return next();
+  res.status(401).json({ ok: false, error: 'Not signed in as organizer.' });
 }
 
 app.post('/api/admin/login', (req, res) => {
-  if (passcodeOk(req.body && req.body.passcode)) return res.json({ ok: true });
-  res.status(401).json({ ok: false, error: 'Wrong organizer passcode.' });
+  if (!passcodeOk(req.body && req.body.passcode)) return res.status(401).json({ ok: false, error: 'Wrong organizer passcode.' });
+  const token = crypto.randomBytes(32).toString('hex');
+  const now = Date.now();
+  state.adminSessions = Object.fromEntries(Object.entries(state.adminSessions || {}).filter(([, exp]) => exp > now));
+  state.adminSessions[hashToken(token)] = now + SESSION_MS;
+  saveState();
+  const secure = req.secure || req.get('x-forwarded-proto') === 'https' ? '; Secure' : '';
+  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_MS / 1000}${secure}`);
+  res.json({ ok: true });
+});
+
+app.get('/api/admin/session', (req, res) => res.json({ ok: sessionOk(req.get('cookie')) }));
+
+app.post('/api/admin/logout', (req, res) => {
+  const t = cookieToken(req.get('cookie'));
+  if (t && state.adminSessions) { delete state.adminSessions[hashToken(t)]; saveState(); }
+  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`);
+  res.json({ ok: true });
 });
 
 const IMAGE_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
@@ -306,6 +340,7 @@ app.post('/api/admin/gifts/:id/photo', requireAdmin, (req, res) => {
 // Full backup, photos included, so a restore on a fresh server brings everything back.
 app.get('/api/admin/backup', requireAdmin, (req, res) => {
   const backup = JSON.parse(JSON.stringify(state));
+  delete backup.adminSessions;
   backup.photoData = {};
   for (const g of backup.gifts) {
     if (!g.photo) continue;
@@ -340,6 +375,7 @@ app.post('/api/admin/restore', requireAdmin, (req, res) => {
     restored.draw.current.remainingMs = turnMs();
     restored.draw.current.deadline = null;
   }
+  restored.adminSessions = state.adminSessions;
   state = restored;
   log('system', 'Restored from a backup. The draw is paused if it was running.');
   commit();
@@ -633,7 +669,7 @@ function validateParticipants(list) {
 }
 
 io.on('connection', (socket) => {
-  const isAdmin = passcodeOk(socket.handshake.auth && socket.handshake.auth.passcode);
+  const isAdmin = passcodeOk(socket.handshake.auth && socket.handshake.auth.passcode) || sessionOk(socket.handshake.headers.cookie);
   socket.join('public');
   if (isAdmin) socket.join('admin');
   socket.emit('state', publicView());
